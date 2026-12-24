@@ -47,15 +47,26 @@ Roll one quarter of the dough at a time, keeping the rest wrapped. Use about 10 
 ### From oven entry + 2½ hours · Check tenderness and finish the vegetables
 
 - Check the thickest meat away from the bone. It should be fork-tender. A probe should slide in easily, often near 195–205°F, with little carryover in the liquid. If it resists, cover and check again every 15–20 minutes. Once tender, lift out the ribs and hold covered with some juices at 140°F or above. Strain and skim the remaining liquid, then simmer until it coats a spoon. Taste after reducing before adding any salt.
-- **Cauliflower suggestion · bright and toasty.** Per 500 g trimmed, mix 4 g salt, 1 g ground coriander, 0.5 g garlic powder and 0.5 g black pepper now. Halve through the stem and refrigerate covered. At 6:10 PM brush with 15 g olive oil and the seasoning. Roast cut side down in the Oven Pro at 425°F. Check at 25 minutes for a browned cut face and tender stem. Finish with 10 g lemon juice, 5 g parsley and 5 g toasted sesame.
+### Cauliflower choices · No selection yet
+
+Per 500 g trimmed, brush with 15 g olive oil and 4 g salt, reducing salt for salty toppings. Around 6:10 PM roast cut side down in the Oven Pro at 425°F. Check after 25 minutes for a browned cut face and tender stem.
+
+- **A · Lemon sesame** · Golden and bright. Start with 1 g ground coriander, 0.5 g garlic powder and 0.5 g black pepper. Finish with 10 g lemon juice, 5 g parsley and 5 g toasted sesame.
+- **B · Parmesan crust** · Crisp and peppery. Use 0.5 g black pepper and add 20 g Parmesan for the last 5 minutes.
+- **C · Chili crunch** · Red flecks, spicy and tangy. Finish with 8 g chili crunch and 5 g lemon juice.
+- **D · Mint and scallion** · Fresh green herbs. Finish with 5 g mint, 5 g scallion greens and 10 g lemon juice.
+- **E · Curry ginger** · Warm and golden. Add 2 g curry powder and 0.5 g ground ginger before roasting. Finish with 5 g lemon juice.
 
 ### Dinner goal 7 PM · Serve in two rounds
 
 - Bring 3 L water with 30 g salt to a boil. Reserve a little pasta water for the sauces. Cook the ravioli in separate batches at a gentle boil, checking a sample from each for a hot 165°F center.
-Regina wants only sauce with each ravioli. No mushrooms with either pasta and no mushroom prep. Serve cauliflower separately. Her WhatsApp recipe is pending. These are ideas for two, not final choices.
+Regina wants only sauce on each ravioli. No mushrooms in either pasta. Her pending WhatsApp recipe is for mushrooms only. No sauce chosen. For one small course for two, use salted butter and taste before adding salt. Suggested pairing is 1 with crab and 2 with squash, or double 3 for both.
 
-- **Crab · bright lemon butter.** Swirl 20 g unsalted butter and 15 g pasta water over low heat. Remove from heat and add 5 g lemon juice.
-- **Squash · nutty sage brown butter.** Brown 30 g unsalted butter with 6 sage leaves. Keep the reduced wine sauce on the beef.
+1. **Lemon butter · Crab** · Bright and silky. Swirl 20 g butter with 15 g pasta water on low. Off heat, add 5 g lemon juice and zest.
+2. **Sage brown butter · Squash** · Nutty and crisp. Brown 30 g butter with 6 sage leaves until golden.
+3. **Shallot and thyme · Both** · Mellow and savory. Soften 10 g minced shallot in 25 g butter with leaves from 1 thyme sprig. Add 20 g pasta water and 3 g lemon juice.
+4. **Scallion and cayenne · Crab** · Fresh, gentle heat. Combine 20 g butter, 15 g pasta water and a pinch of cayenne. Finish with 3 g scallion greens and 3 g lemon juice.
+5. **Parmesan and black pepper · Squash** · Creamy. Combine 15 g butter and 25 g pasta water. Off heat, add 10 g grated Parmesan and black pepper.
 
 ## Original inspiration and shopping notes
 
