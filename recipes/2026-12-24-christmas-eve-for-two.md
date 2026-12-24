@@ -47,13 +47,15 @@ Roll one quarter of the dough at a time, keeping the rest wrapped. Use about 10 
 ### From oven entry + 2½ hours · Check tenderness and finish the vegetables
 
 - Check the thickest meat away from the bone. It should be fork-tender. A probe should slide in easily, often near 195–205°F, with little carryover in the liquid. If it resists, cover and check again every 15–20 minutes. Once tender, lift out the ribs and hold covered with some juices at 140°F or above. Strain and skim the remaining liquid, then simmer until it coats a spoon. Taste after reducing before adding any salt.
-- If serving the cauliflower, halve a small head through the stem. Cover and refrigerate until roasting. Brush with olive oil and roast cut side down at 425°F in the Oven Pro starting around 6:10 PM. Check after 25 minutes for a browned face and tender stem. Finish with lemon, parsley and toasted sesame seeds. Serve on a shared plate.
+- **Cauliflower suggestion · bright and toasty.** Per 500 g trimmed, mix 4 g salt, 1 g ground coriander, 0.5 g garlic powder and 0.5 g black pepper now. Halve through the stem and refrigerate covered. At 6:10 PM brush with 15 g olive oil and the seasoning. Roast cut side down in the Oven Pro at 425°F. Check at 25 minutes for a browned cut face and tender stem. Finish with 10 g lemon juice, 5 g parsley and 5 g toasted sesame.
 
 ### Dinner goal 7 PM · Serve in two rounds
 
 - Bring 3 L water with 30 g salt to a boil. Reserve a little pasta water for the sauces. Cook the ravioli in separate batches at a gentle boil, checking a sample from each for a hot 165°F center.
-- **First course** — Serve the crab ravioli first, glossed with 20 g unsalted butter, a splash of pasta water and a squeeze of lemon. Serve the cauliflower alongside if ready.
-- **Second course** — Brown 30 g butter with 6 sage leaves, then toss with the freshly cooked squash ravioli. Serve alongside the beef with the reduced wine sauce spooned over the meat. If the beef needs longer, keep the squash ravioli chilled until the beef is ready.
+Regina wants only sauce with each ravioli. No mushrooms with either pasta and no mushroom prep. Serve cauliflower separately. Her WhatsApp recipe is pending. These are ideas for two, not final choices.
+
+- **Crab · bright lemon butter.** Swirl 20 g unsalted butter and 15 g pasta water over low heat. Remove from heat and add 5 g lemon juice.
+- **Squash · nutty sage brown butter.** Brown 30 g unsalted butter with 6 sage leaves. Keep the reduced wine sauce on the beef.
 
 ## Original inspiration and shopping notes
 
