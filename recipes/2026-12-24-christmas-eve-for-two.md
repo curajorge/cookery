@@ -11,7 +11,7 @@ Status: brainstorming / pre-dinner, 2026-12-23. Dinner December 24. First Nocheb
 Draft for two with a few extra ravioli to freeze. No purchases confirmed. Online pickup prices can differ from shelf prices.
 
 - [ ] Butcher first. Ask for 2–2½ lb thick, English-cut bone-in beef short ribs. Pickup listing sold out. If the counter is out, consider 1½ lb boneless chuck roast ($10.99/lb) cut into two large portions.
-- [ ] Braise. One 750 ml bottle dry red, one carton Pacific low-sodium beef broth ($3.99), 1 yellow onion, 2 carrots, 2 celery stalks, 1 garlic bulb, fresh thyme and a tube of tomato paste if needed.
+- [ ] Braise. One 750 ml bottle of [Bogle Cabernet Sauvignon](https://www.wholefoodsmarket.com/grocery/product/bogle-vineyards-bogle-cabernet-sauvignon-red-wine-750-ml-bottle-b002lcrng4) recommended at $9.99 for pickup. Plan on 375 ml for the pot and the rest for the table. Backup is Josh Cellars Cabernet Sauvignon at $13.99. Also pick up one carton Pacific low-sodium beef broth ($3.99), 1 yellow onion, 2 carrots, 2 celery stalks, 1 garlic bulb, fresh thyme and a tube of tomato paste if needed.
 - [ ] Pasta. One small butternut squash ($2.49/lb), 365 whole milk ricotta (15 oz, $4.99), small wedge of Mitica 24-month Parmigiano Reggiano ($25.99/lb), fresh sage (0.5 oz, $2.69). Check for 200 g flour, 2 eggs and 1 stick unsalted butter at home.
 - [ ] Vegetable. One small organic cauliflower ($4.43), 1 lemon, parsley. Suggested finish only if chosen — plain Greek yogurt and shelled pistachios.
 - [ ] Pantry check pending. Kosher salt, black pepper, bay leaf, optional nutmeg, olive oil and neutral searing oil.
