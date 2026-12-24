@@ -46,14 +46,14 @@ const tasks = [
     "2:45",
     "Mix crab filling",
     "Keep cold. Add 8 g cooked, cooled shallot and 0.5 g lemon zest.",
-    "100 g cooked crab · 35 g drained ricotta",
+    "100 g drained cooked crab · 35 g drained ricotta",
   ],
   [
     1,
     "2:45",
     "Mix squash filling",
     "Weigh after roasting. Add a pinch of nutmeg if desired.",
-    "95 g squash · 35 g ricotta · 15 g Parmesan",
+    "95 g cooled squash · 35 g ricotta · 15 g Parmesan",
   ],
   [
     2,
@@ -71,7 +71,7 @@ const tasks = [
   ],
   [
     1,
-    "5:10",
+    "6:10",
     "Char cauliflower",
     "Oven Pro 425°F. Halve, oil and roast cut side down. Check after 25 min.",
     "Lemon · parsley · toasted sesame",

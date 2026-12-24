@@ -35,7 +35,7 @@ At about 2:14 PM Miami time, Jorge was finishing the sear. Regina planned to sta
 
 Crab taste check passed. Use 0.5 g lemon zest per 100 g drained crab and keep chilled. Drain ricotta in the fridge.
 
-Suggested starting amounts for a small batch of each. Weigh the squash after roasting and the ricotta after draining.
+Suggested starting amounts for a small batch of each. Jorge confirmed the squash is out of the oven and mashed. Cool it before mixing. Drain ricotta in the refrigerator and split 70 g drained into two 35 g portions. Jorge handles crab and Regina handles squash.
 
 | Filling | Ingredients | Shape |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Roll one quarter of the dough at a time, keeping the rest wrapped. Use about 10 
 ### From oven entry + 2½ hours · Check tenderness and finish the vegetables
 
 - Check the thickest meat away from the bone. It should be fork-tender. A probe should slide in easily, often near 195–205°F, with little carryover in the liquid. If it resists, cover and check again every 15–20 minutes. Once tender, lift out the ribs and hold covered with some juices at 140°F or above. Strain and skim the remaining liquid, then simmer until it coats a spoon. Taste after reducing before adding any salt.
-- If serving the cauliflower, halve a small head through the stem. Brush with olive oil and roast cut side down at 425°F in the Oven Pro starting around 5:10 PM. Check after 25 minutes for a browned face and tender stem. Finish with lemon, parsley and toasted sesame seeds. Serve on a shared plate.
+- If serving the cauliflower, halve a small head through the stem. Cover and refrigerate until roasting. Brush with olive oil and roast cut side down at 425°F in the Oven Pro starting around 6:10 PM. Check after 25 minutes for a browned face and tender stem. Finish with lemon, parsley and toasted sesame seeds. Serve on a shared plate.
 
 ### Dinner goal 7 PM · Serve in two rounds
 

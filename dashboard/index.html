@@ -188,6 +188,14 @@
       .braise section p{font-size:2.4vh}
       .braise section article{height:4.3vh}
 .braise main section:nth-child(3) h1{font-size:2.85vh;color:#d8b779}
+      .fillings main{grid-template-columns:50% 50%;grid-template-rows:7vh 35vh 33vh}
+      .fillings main:before{content:"First · Drain ricotta in the fridge. Weigh 70 g drained and split into two 35 g portions.";grid-area:1/1/2/3;align-self:center;color:#ddbc7f;font-size:2.7vh}
+      .fillings main section:nth-child(1){grid-area:2/1/3/2}
+      .fillings main section:nth-child(2){grid-area:3/1/4/2}
+      .fillings main section:nth-child(3){grid-area:2/2/3/3}
+      .fillings main section:nth-child(4){grid-area:3/2/4/3}
+      .fillings main section:nth-child(n) .ingredient{grid-template-columns:10.5vw auto;font-size:2.45vh;padding:.8vh 0}
+      .fillings #restClock{font-size:3.2vh}
 </style>
   </head>
   <body>
@@ -275,27 +283,30 @@
         if (!s) return;
         let done = (i) => s.done.includes(i),
           note = (i) => (s.notes[i] ? "<p>" + esc(s.notes[i]) + "</p>" : "");
-        if (s.braise && !done(5)) {
+        document.body.classList.toggle("fillings",!!s.braise && !done(8))
+        if (s.braise && !done(8)) {
           document.body.classList.add("braise");
-          document.querySelector("strong").textContent="Fresh pasta · Dinner at 7 PM";
+          document.querySelector("strong").textContent="Ravioli fillings · Dinner at 7 PM";
           const line=(label,text)=>'<div class="ingredient"><b>'+label+'</b><span>'+text+'</span></div>';
           document.querySelector("main").innerHTML=
-          '<section>'+title('KitchenAid · Fresh pasta','Speed 2')+
-          line('1 · Flour','200 g tipo 00 flour in the mixer bowl.')+
-          line('2 · Egg','Add 100 g beaten egg, weighed without shells.')+
-          line('3 · Flat beater','Speed 2 for about 30 seconds. Stop the mixer.')+
-          line('4 · Dough hook','Switch to the hook. Speed 2 for 2 minutes. Finish by hand until smooth and cohesive.')+
-          line('5 · Wrap tightly','<b style="font-size:3.1vh">REST 30–45 MIN</b> at room temperature.')+
-          line('6 · Roll','Work with one quarter at a time. Keep the rest covered.')+note(0)+'</section>'+
-          '<section>'+title('Dinner goal · 7:00 PM','Miami')+'Keep crab chilled until ready to mix.</section>'+
-          '<section>'+title('Butternut squash',done(4)?'Done':'Status unknown')+
-          line('300 g','Raw, peeled and seeded. Cut 2 cm cubes. Toss with 6 g olive oil.')+
-          line('400°F','Oven Pro · Roast, auto preheat. Middle rack, bake pan, no steam.')+
-          line('25–35 min','Turn halfway. Check at 25 min. Mash warm, spread thin and cool before adding cheese.')+note(1)+'</section>'+
-          '<section>'+title('Red wine ribs','In oven')+
-          line('2:57 PM','Oven entry · 325°F regular bake.')+
-          line('5:27 PM','First tenderness check. Probe the thickest meat away from the bone.')+
-          line('If firm','Cover and check again in 15–20 minutes.')+'</section>';
+          '<section>'+title('Jorge · Crab','Round')+
+          line('8 g cooked','Mince and soften shallot. Cool before mixing.')+
+          line('100 g','Drained cooked crab + 35 g drained ricotta.')+
+          line('0.5 g','Lemon zest. Add 2 g scallion greens if desired.')+
+          line('Chill','Fold together gently. Keep refrigerated.')+note(0)+'</section>'+
+          '<section>'+title('Dough rest · 3:51:43 PM','<span id="restClock">Rest</span>')+
+          line('Keep wrapped','Room temperature. If springy, rest another 10–15 min.')+
+          line('Optional side','Halve a small cauliflower through the stem. Cover and refrigerate.')+
+          line('≈6:10 PM','Brush with oil. Oven Pro 425°F, cut side down. Check at 25 min. Finish with lemon, parsley and toasted sesame.')+'</section>'+
+          '<section>'+title('Regina · Butternut squash','Square')+
+          line('Cool first','Squash is mashed. Spread thin and cool before mixing.')+
+          line('95 g','Cooled roasted squash + 35 g drained ricotta.')+
+          line('15 g','Finely grated Parmesan. Add a pinch of nutmeg if desired.')+
+          line('Mix','Stir together once the squash is cool.')+note(1)+'</section>'+
+          '<section>'+title('Next · Shape together','2 trays')+
+          line('Prepare','Flour two trays. Label round crab and square squash.')+
+          line('Roll','One quarter of the dough at a time. Keep the rest covered.')+
+          line('10 g each','Fill, press out air and seal. Refrigerate each tray as it fills.')+'</section>';
           return;
         }
         if (!s.braise && ![0, 1, 2, 3].every(done)) {
@@ -377,7 +388,7 @@
           .map(
             (x, i) =>
               "<div><b>" +
-              ["2:00", "2:15", "2:45", "3:15", "Oven + 2½ h", "5:10"][i] +
+              ["2:00", "2:15", "2:45", "3:15", "Oven + 2½ h", "6:10"][i] +
               "</b>" +
               x +
               "</div>",
@@ -397,6 +408,11 @@
           Date.now() - last > 7000
             ? "Offline · saved view"
             : "Miami · " + s.done.length + " / " + tasks.length + " done";
+        const rest=el("restClock"),timer=s && s.timers["Pasta rest"];
+        if(rest && timer){
+          const n=Math.max(0,Math.ceil(timer.end?timer.end-now/1000:timer.left));
+          rest.textContent=n?"Rest "+Math.floor(n/60)+":"+String(n%60).padStart(2,"0")+(timer.end?"":" paused"):"Check dough";
+        }
         let list = Object.entries(s ? s.timers : {});
         el("timers").style.fontSize = list.length > 2 ? "2.4vh" : "3vh";
         el("timers").innerHTML = list.length
@@ -412,7 +428,7 @@
                   '%;overflow-wrap:anywhere" class="' +
                   (n ? "" : "due") +
                   '">' +
-                  esc(k) +
+                  (k==="Ribs · 5:27 PM"?"Red wine ribs · Check 5:27 PM":esc(k)) +
                   " <b>" +
                   (n
                     ? (n>=3600?Math.floor(n/3600)+":":"")+String(Math.floor(n/60)%60).padStart(2,"0")+":"+String(n%60).padStart(2,"0")
