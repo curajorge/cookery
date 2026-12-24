@@ -356,6 +356,77 @@
               .join("")
           : "<b>Timers</b><span>No timers running</span>";
       }
+      // Only request a screen lock if permission is already granted.
+      let screenLock = null,
+        pending = false,
+        lockStatus = "idle";
+      function reportScreen(event) {
+        const q = new URLSearchParams({
+          event,
+          visible: document.visibilityState,
+          secure: Number(!!window.isSecureContext),
+          api: Number(!!navigator.wakeLock),
+          lock: lockStatus,
+          t: Math.floor(Date.now() / 1000),
+        });
+        fetch("/render?" + q, { cache: "no-store", keepalive: true }).catch(
+          () => {},
+        );
+      }
+      async function stayAwake(event) {
+        if (pending) return;
+        if (document.visibilityState !== "visible" || screenLock) {
+          reportScreen(event);
+          return;
+        }
+        pending = true;
+        try {
+          if (!window.isSecureContext) lockStatus = "insecure";
+          else if (!navigator.wakeLock || !navigator.permissions)
+            lockStatus = "unsupported";
+          else {
+            const permission = await navigator.permissions.query({
+              name: "screen-wake-lock",
+            });
+            lockStatus = permission.state;
+            if (
+              permission.state === "granted" &&
+              document.visibilityState === "visible"
+            ) {
+              const current = await navigator.wakeLock.request("screen");
+              screenLock = current;
+              lockStatus = "active";
+              current.addEventListener("release", () => {
+                if (screenLock === current) {
+                  screenLock = null;
+                  lockStatus = "released";
+                  reportScreen("release");
+                }
+              });
+            }
+          }
+        } catch (error) {
+          lockStatus = error.name || "unavailable";
+        } finally {
+          pending = false;
+          reportScreen(event);
+        }
+      }
+      function resumeBoard(event) {
+        if (document.visibilityState === "visible") {
+          tick();
+          poll();
+        }
+        stayAwake(event.type);
+      }
+      document.addEventListener("visibilitychange", resumeBoard);
+      document.addEventListener("resume", resumeBoard);
+      window.addEventListener("pageshow", resumeBoard);
+      window.addEventListener("pagehide", () => {
+        if (screenLock) screenLock.release().catch(() => {});
+        reportScreen("pagehide");
+      });
+      setInterval(() => reportScreen("pulse"), 30000);
       async function poll() {
         try {
           let r = await fetch("/state", { cache: "no-store" }),

@@ -38,3 +38,9 @@ Task IDs follow plan.js from zero. In order, they cover sear, vegetables, build 
 ## Optional phone
 
 Scan pair.png from the private runtime directory on the same trusted Wi-Fi. The phone can dictate into either note field and tap Save. The QR contains a bearer credential in the URL fragment. Keep it private. Local HTTP is unencrypted. Stop the server and rotate the key before restarting if the link is shared accidentally. Keep the QR, key, state and device details out of git. Stop with Ctrl+C and retire any temporary firewall rule after dinner.
+
+## Screen sleep
+
+The display requests a session-only screen wake lock on visible pages when the browser exposes the API in a secure context and permission is already granted. It never prompts. On return to the page, the board refreshes state, updates countdowns and checks the lock again. The LAN HTTP page on the tested LG browser reported an insecure context and no wake-lock API. If the screen saver appears, use the remote to return to the open page. Leave panel protections enabled.
+
+Local render logs show page visibility, secure-context status, API availability and lock state at page events and every 30 seconds. A visible page does not prove that the panel is lit. A missing heartbeat alone cannot distinguish a suspended browser from a network outage.
