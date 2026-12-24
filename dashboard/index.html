@@ -202,6 +202,16 @@
 .fillings.shaping main:before{content:"Both fillings ready · Keep chilled. Take out only what you need."}
 .fillings.shaping main section:nth-child(n) .ingredient{font-size:2.35vh;padding:.7vh 0;grid-template-columns:10vw auto}
 .fillings.shaping main section:nth-child(n) h1{font-size:3.05vh}
+
+.service footer,.service #menu,.service #timers:empty{display:none}
+.service main{grid-template-columns:46% 54%;grid-template-rows:78vh}
+.service main section{padding-top:1.5vh;border-bottom:0;font-size:2.55vh;line-height:1.25}
+.service h1{font-size:3.55vh;margin:0 0 1.5vh}
+.service h2{font:bold 2.65vh Arial;color:#ddbc7f;margin:1.45vh 0 .65vh;border-top:1px solid #42504b;padding-top:1.25vh}
+.service .prep{padding:.35vh 0}
+.service .prep b{color:#e0ddce}
+.service section:nth-child(2){font-size:2.4vh}
+.service section:nth-child(1) .prep{padding:.7vh 0}
 </style>
   </head>
   <body>
@@ -289,6 +299,37 @@
         if (!s) return;
         let done = (i) => s.done.includes(i),
           note = (i) => (s.notes[i] ? "<p>" + esc(s.notes[i]) + "</p>" : "");
+        if(done(8)&&done(9)){
+          document.body.className="service";
+          document.querySelector("strong").textContent="Dinner at 7 PM";
+          const row=(text)=>'<div class="prep">'+text+'</div>';
+          document.querySelector("main").innerHTML=
+          '<section><h1>Jorge · Ravioli sauces</h1>'+
+          '<h2>Weigh now · Crab</h2>'+
+          row('<b>20 g salted butter</b>')+
+          row('<b>5 g lemon juice</b> + a little lemon zest')+
+          '<h2>Weigh now · Squash</h2>'+
+          row('<b>30 g salted butter</b> + <b>6 dry sage leaves</b>')+
+          '<h2>At service · Lemon butter</h2>'+
+          row('Reserve <b>15 g pasta water</b>. Swirl with the 20 g butter over low heat.')+
+          row('Off heat, add lemon juice and zest. Toss with crab ravioli.')+
+          '<h2>At service · Sage brown butter</h2>'+
+          row('Brown the 30 g butter with sage until golden. Toss with squash ravioli.')+
+          '<p>Taste both sauces before adding salt.</p>'+note(0)+'</section>'+
+          '<section><h1>Regina · Sweet pepper cauliflower</h1>'+
+          '<h2>Now · Oven Pro at 375°F · One split tray</h2>'+
+          row('<b>120 g</b> halved, seeded mini sweet peppers + <b>5 g olive oil</b>. Roast skin up on one side until soft and blistered.')+
+          row('Near the end, add <b>25 g whole raw almonds</b> to the dry side. Check often. Remove when golden.')+
+          '<h2>Blend the cream · Cool peppers first</h2>'+
+          row('Peppers + <b>15 g toasted almonds</b> + about <b>1 g garlic</b> + <b>5 g lemon juice</b> + <b>10 g olive oil</b>. Blend smooth. Salt to taste.')+
+          '<h2>6:10 PM · Oven Pro at 425°F</h2>'+
+          row('Halve <b>500 g trimmed cauliflower</b>. Brush with <b>15 g olive oil</b> and up to <b>4 g salt</b>. Roast cut side down. Check at 25 min.')+
+          '<h2>Crispy shallot & plating</h2>'+
+          row('Cook about <b>20 g sliced raw shallot</b> in oil until golden. Drain.')+
+          row('Set cauliflower browned side up over cream. Top with <b>10 g reserved chopped almonds</b>, crispy shallot and optional chili crunch.')+note(1)+'</section>';
+          return;
+        }
+        document.body.classList.remove('service');
         document.body.classList.toggle("fillings",!!s.braise && !done(8))
         const shaping=!!s.braise && done(6) && done(7) && !done(8);
         document.body.classList.toggle("shaping",shaping);
@@ -470,7 +511,7 @@
                 );
               })
               .join("")
-          : "<b>Timers</b><span>No timers running</span>";
+          : document.body.classList.contains('service')?'':"<b>Timers</b><span>No timers running</span>";
       }
       // Only request a screen lock if permission is already granted.
       let screenLock = null,
