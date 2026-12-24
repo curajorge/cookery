@@ -17,6 +17,7 @@ Path('url').write_text('http://' + host + ':8080')
 
 until_ms = int(os.environ.get('CHEF_UNTIL', time.time()+6*3600))*1000
 
+import re
 def page(name):
     return (source / name).read_text().replace('SESSION_UNTIL_MS',str(until_ms)).replace('/* INSERT_TASKS */', '\n' + (source / 'plan.js').read_text()).encode()
 key = Path('key')
@@ -74,7 +75,7 @@ class H(BaseHTTPRequestHandler):
     def reply(self, b=b'ok', mime='text/plain'):
         self.send_response(200)
         self.send_header('Cache-Control', 'no-store')
-        self.send_header('Content-Type', mime + '; charset=utf-8')
+        self.send_header('Content-Type', mime)
         self.send_header('Content-Length', str(len(b)))
         self.end_headers()
         self.wfile.write(b)
@@ -87,6 +88,13 @@ class H(BaseHTTPRequestHandler):
             return self.reply(page('control.html'), 'text/html')
         if self.client_address[0] not in [tv, host] and (not self.auth()):
             return self.send_error(403)
+        if re.fullmatch(r'/live(?:\.m3u8|[0-9]+\.ts)',p):
+            try: data=Path(p[1:]).read_bytes()
+            except FileNotFoundError:return self.send_error(404)
+            mime='application/vnd.apple.mpegurl' if p.endswith('.m3u8') else 'video/mp2t'
+            self.reply(data,mime)
+            if p.endswith('.ts') and self.client_address[0]==tv:print('TV segment',p,flush=True)
+            return
         if p == '/state':
             return self.reply(json.dumps(dict(json.loads(state.read_text()), now=time.time(), rev=max((int((source / n).stat().st_mtime) for n in ['index.html', 'plan.js'])))).encode(), 'application/json')
         if p == '/':

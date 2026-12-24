@@ -54,3 +54,9 @@ The separate app uses a local 24-second silent moving background behind a transp
 With the server running and CHEF_HOST set as above, run `bash package.sh` in this directory with Python, ImageMagick, FFmpeg and the webOS CLI installed. The temporary build includes the laptop address, so keep it private. Rebuild if the laptop address changes. Keep the server reachable from the TV. The app retries while connecting and pauses playback when hidden, when service is complete, or at the session deadline.
 
 Use the Developer Mode app on the TV to check the session and pair through the LG CLI. Verify the target model with `ares-device -d lg-c3 -i`. Check `ares-install -d lg-c3 -l` for an existing com.curajorge.cookery.board before installing. For a fresh install use `ares-install -d lg-c3 PATH_TO_IPK` then `ares-launch -d lg-c3 com.curajorge.cookery.board`. Check the laptop log for the TV's render receipt and shift reports with app=1. The package does not contain the controller credential or dinner state.
+
+## Live TV stream
+
+For the browser TV feed, set CHEF_UNTIL to the same Unix deadline in both shells and use the same private CHEF_DATA. Start server.py, then run `node stream.cjs` with playwright-core available to Node, Chromium installed (override CHROMIUM if needed) and FFmpeg on PATH. Open the server root on the TV after live.m3u8 appears. Select Full screen on the TV to expand the video. The ordinary HTML board remains available at /?source.
+
+The encoder renders only the dashboard in a dedicated headless page at 1920 × 1080. It samples four frames per second and outputs silent 24 fps H.264 in rolling one-second HLS segments in the private runtime directory. Expect several seconds of latency for timers and task changes. The TV falls back to live HTML if media fails. Stop the encoder with Ctrl+C or let it reach the deadline. Use a fresh runtime directory for a new dinner. Playback telemetry verifies progress, not long-term screensaver behavior.

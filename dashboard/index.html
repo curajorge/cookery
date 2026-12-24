@@ -187,8 +187,35 @@
     </style>
   </head>
   <body>
-    <div id="sheet">
+    <video
+      id="tide"
+      muted
+      playsinline
+      aria-hidden="true"
+      style="
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        pointer-events: none;
+      "
+    ></video>
+    <div id="sheet" style="position: relative">
       <header>
+        <button
+          id="full"
+          hidden
+          style="
+            background: #152527;
+            color: #dfd7bd;
+            border: 1px solid #73817a;
+            padding: 0.6vh 1vw;
+            font-size: 2vh;
+          "
+        >
+          Full screen
+        </button>
         <strong>Christmas Eve &nbsp; / &nbsp; Kitchen prep</strong
         ><span id="status">Miami</span><span id="clock"></span>
       </header>
@@ -475,6 +502,106 @@
           Date.now() + offset >= stopAt ||
           !!(s && s.done.length === tasks.length)
         );
+      }
+      if (!embedded && location.search !== "?source") {
+        const film = el("tide"),
+          button = el("full"),
+          sheet = el("sheet");
+        document.body.appendChild(button);
+        button.style.cssText =
+          "position:fixed;z-index:5;right:2vw;bottom:3vh;padding:1vh 1vw;background:#243235;color:white;border:1px solid #9ba;font-size:2vh";
+        const full = () =>
+          !!(document.fullscreenElement || document.webkitFullscreenElement);
+        let previous = -1,
+          lastFrame = Date.now(),
+          failed = false;
+        function report(event) {
+          const q = new URLSearchParams({
+            hls: event,
+            sec: film.currentTime.toFixed(2),
+            w: film.videoWidth,
+            h: film.videoHeight,
+            full: +full(),
+            frames: film.getVideoPlaybackQuality
+              ? film.getVideoPlaybackQuality().totalVideoFrames
+              : film.webkitDecodedFrameCount || 0,
+            err: film.error ? film.error.code : 0,
+          });
+          fetch("/render?" + q, { cache: "no-store" }).catch(() => {});
+        }
+        function fallback(reason) {
+          if (failed) return;
+          failed = true;
+          report(reason);
+          sheet.style.visibility = "visible";
+          film.style.display = "none";
+          film.pause();
+          film.removeAttribute("src");
+          film.load();
+          button.hidden = true;
+        }
+        film.onplaying = () => {
+          if (failed) return;
+          sheet.style.visibility = "hidden";
+          button.hidden = full();
+          button.textContent = "Full screen";
+          lastFrame = Date.now();
+          report("playing");
+        };
+        film.onerror = () => fallback("error");
+        film.onended = () => fallback("ended");
+        function play() {
+          if (!failed)
+            film.play().catch((e) => {
+              if (e.name === "NotAllowedError") {
+                button.hidden = false;
+                button.textContent = "Play live";
+              } else fallback("fail");
+            });
+        }
+        button.onclick = () => {
+          play();
+          const request =
+            film.requestFullscreen ||
+            film.webkitRequestFullscreen ||
+            film.webkitEnterFullscreen;
+          if (request) request.call(film);
+        };
+        document.addEventListener("fullscreenchange", () => {
+          button.hidden = failed || full();
+          report("resize");
+        });
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) {
+            lastFrame = Date.now();
+            play();
+          }
+        });
+        if (!finished()) {
+          film.src = "/live.m3u8";
+          film.muted = true;
+          play();
+          const check = setInterval(() => {
+            if (failed) {
+              clearInterval(check);
+              return;
+            }
+            if (finished()) return fallback("stop");
+            if (document.hidden) return;
+            if (previous !== film.currentTime) {
+              previous = film.currentTime;
+              lastFrame = Date.now();
+            }
+            if (
+              Date.now() - lastFrame > 9000 &&
+              button.textContent !== "Play live"
+            )
+              fallback("stalled");
+          }, 1000);
+          setInterval(() => {
+            if (!failed) report("pulse");
+          }, 10000);
+        }
       }
       let position = 0;
       function shiftBoard() {
