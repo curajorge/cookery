@@ -176,68 +176,17 @@
       .braise #menu {
         display: none;
       }
-      .braise main {
-        grid-template-columns: 61% 39%;
-        grid-template-rows: 29vh 45vh;
-      }
-      .braise main section:nth-child(1) {
-        grid-area: 1/1;
-      }
-      .braise main section:nth-child(2) {
-        grid-area: 2/1;
-      }
-      .braise main section:nth-child(3) {
-        grid-area: 1/2/3/3;
-      }
-      .braise main section:nth-child(4) {
-        grid-area: 2/2;
-        align-self: end;
-        height: 25vh;
-      }
-      .braise main section:nth-child(n) {
-        border: 0;
-        border-bottom: 1px solid #44514f;
-        padding: 1vh 1.3vw 0 0;
-        font-size: 2.38vh;
-        line-height: 1.25;
-      }
-      .braise main section:nth-child(n + 3) {
-        padding-left: 1.5vw;
-        border-left: 1px solid #44514f;
-      }
-      .braise main section:nth-child(3) {
-        height: 49vh;
-      }
-      .braise main section:nth-child(4) {
-        font-size: 2.06vh;
-      }
-      .braise main section:nth-child(4) h1 {
-        font-size: 2.7vh;
-      }
-      .braise .ingredient {
-        display: grid;
-        grid-template-columns: 11vw 1fr;
-        padding: 0.84vh 0;
-        font-size: 2.55vh;
-        border-top: 1px solid #263230;
-      }
-      .braise section:nth-child(3) .ingredient {
-        grid-template-columns: 7.7vw 1fr;
-        font-size: 2.26vh;
-      }
-      .braise section p {
-        font-size: 2.1vh;
-      }
-      .braise section:nth-child(2) .ingredient{padding:.52vh 0;font-size:2.36vh}
-      .braise section:nth-child(1) .ingredient{font-size:2.35vh}
-      .braise main section:nth-child(3){height:56vh}
-      .braise main section:nth-child(4){height:18vh}
-      .braise main section:nth-child(3) .ingredient{font-size:2.14vh;padding:.55vh 0}
-      .braise main section:nth-child(4) p{margin:.3vh 0}
-.braise main section:nth-child(n) .ingredient{font-size:2.65vh;line-height:1.25;padding:1vh 0;grid-template-columns:11vw 1fr}
-.braise main section:nth-child(n+3) .ingredient{font-size:2.48vh;grid-template-columns:9vw 1fr}
-.braise main section:nth-child(4) p{font-size:2.8vh}
-.braise main section:nth-child(4) h1{font-size:3vh}
+      .braise main{grid-template-columns:60% 40%;grid-template-rows:39vh 25vh 11vh}
+      .braise main section:nth-child(n){padding:1.3vh 1.3vw;border:0;border-bottom:1px solid #45504c;line-height:1.27;font-size:2.48vh}
+      .braise main section:nth-child(1){grid-area:1/1/3/2;padding-left:0}
+      .braise main section:nth-child(2){grid-area:3/1/4/2;padding-left:0}
+      .braise main section:nth-child(3){grid-area:1/2/2/3}
+      .braise main section:nth-child(4){grid-area:2/2/4/3}
+      .braise main section:nth-child(n+3){border-left:1px solid #45504c;padding-right:0}
+      .braise .ingredient{display:grid;grid-template-columns:11.5vw auto;border-top:1px solid #293534;padding:.95vh 0}
+      .braise section:nth-child(n+3) .ingredient{grid-template-columns:8vw auto;padding:.61vh 0;font-size:2.36vh}
+      .braise section p{font-size:2.4vh}
+      .braise section article{height:4.3vh}
 </style>
   </head>
   <body>
@@ -336,18 +285,27 @@
             text +
             "</span></div>";
           document.querySelector("main").innerHTML =
-            '<section>'+title('Finishing the sear','1,882 g · Bone-in English cut')+
-            line('1 · Reserve','Finish browning. Lift out the ribs and save the juices.')+
-            line('2 · Medium heat','Keep about 15 g fat and the browned bits. Pour off excess.')+note(0)+'</section>'+
-            '<section>'+title('Build the sauce','Regina · Check the dice')+
-            line('3 · 7–9 min','Soften 250 g diced onion, 150 g carrots and 100 g celery together.')+
+            '<section>'+title('Finish searing → Oven','1,882 g · Bone-in English cut')+
+            line('1 · Reserve','Finish browning. Lift out ribs and save juices.')+
+            line('2 · Medium heat','Keep ≈15 g fat and browned bits. Pour off excess.')+
+            line('3 · 7–9 min','Soften diced onion 250 g, carrots 150 g and celery 100 g together.')+
             line('4 · 2 min','Stir in 12 g chopped garlic and 30 g tomato paste.')+
-            line('5 · 10–15 min','Pour in 375 mL Cabernet (≈370 g). Scrape up the browned bits. Reduce wine by half.')+note(1)+'</section>'+
-            '<section>'+title('Return the ribs','Dutch oven')+
+            line('5 · 10–15 min','Add 375 mL Cabernet (≈370 g). Scrape up browned bits. Reduce by half.')+
             line('6 · Bone down','Return ribs and juices. Add 4 thyme sprigs and 1 optional bay leaf.')+
-            line('7 · Broth','Use just enough low-sodium beef broth to reach halfway up the ribs. About 500 mL available.')+
-            line('8 · Cover','Bring to a gentle simmer. Cover tightly. Move to the main oven at 325°F, regular bake.')+'</section>'+
-            '<section>'+title('First tenderness check','')+'<p>2 h 30 min after actual oven entry</p>Record the oven time when the covered pot goes in.</section>';
+            line('7 · Broth','Low-sodium beef broth halfway up the ribs. Use only what you need of ≈500 mL.')+
+            line('8 · Cover','Bring to a gentle simmer. Cover tightly. Main oven at 325°F, regular bake.')+'</section>'+
+            '<section>'+title('First tenderness check','Oven entry + 2 h 30 min')+'Record the time when the covered pot goes in.</section>'+
+            '<section>'+title('Butternut squash','Oven Pro · Roast')+
+            line('400°F','Auto preheat. Middle rack, bake pan, no steam.')+
+            line('300 g','Peeled squash, 2 cm cubes. Toss with 6 g olive oil.')+
+            line('25–35 min','Turn halfway. Check at 25 min. Add 5–10 min if needed to mash easily.')+
+            line('Cool','Mash warm. Spread thin to cool before ricotta and Parmesan.')+note(1)+'</section>'+
+            '<section>'+title('Fresh pasta','Dough')+
+            line('200 g','Tipo 00 flour. Make a well in the center.')+
+            line('100 g','Beaten egg without shells. Mix into the flour well.')+
+            line('8–10 min','Knead until smooth.')+
+            line('30–45 min','Wrap and rest.')+
+            line('Roll','Work with ¼ at a time. Keep the rest covered.')+note(0)+'</section>';
           return;
         }
         document.body.classList.remove("braise");
