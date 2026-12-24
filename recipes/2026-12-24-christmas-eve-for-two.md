@@ -11,11 +11,24 @@ Status: brainstorming / pre-dinner, 2026-12-23. Dinner December 24. First Nocheb
 Draft for two with a few extra ravioli to freeze. No purchases confirmed. Online pickup prices can differ from shelf prices.
 
 - [ ] Butcher first. Ask for 2–2½ lb thick, English-cut bone-in beef short ribs. Pickup listing sold out. If the counter is out, consider 1½ lb boneless chuck roast ($10.99/lb) cut into two large portions.
-- [ ] Braise. One 750 ml bottle of [Bogle Cabernet Sauvignon](https://www.wholefoodsmarket.com/grocery/product/bogle-vineyards-bogle-cabernet-sauvignon-red-wine-750-ml-bottle-b002lcrng4) recommended at $9.99 for pickup. Plan on 375 ml for the pot and the rest for the table. Backup is Josh Cellars Cabernet Sauvignon at $13.99. Also pick up one carton Pacific low-sodium beef broth ($3.99), 1 yellow onion, 2 carrots, 2 celery stalks, 1 garlic bulb, fresh thyme and a tube of tomato paste if needed.
-- [ ] Pasta. One small butternut squash ($2.49/lb), 365 whole milk ricotta (15 oz, $4.99), small wedge of Mitica 24-month Parmigiano Reggiano ($25.99/lb), fresh sage (0.5 oz, $2.69). Check for 200 g flour, 2 eggs and 1 stick unsalted butter at home.
-- [ ] Vegetable. One small organic cauliflower ($4.43), 1 lemon, parsley. Suggested finish only if chosen — plain Greek yogurt and shelled pistachios.
-- [ ] Pantry check pending. Kosher salt, black pepper, bay leaf, optional nutmeg, olive oil and neutral searing oil.
+- [ ] Braise. One 750 ml bottle of [Bogle Cabernet Sauvignon](https://www.wholefoodsmarket.com/grocery/product/bogle-vineyards-bogle-cabernet-sauvignon-red-wine-750-ml-bottle-b002lcrng4) recommended at $9.99 for pickup. Plan on 375 ml for the pot and the rest for the table. Backup is Josh Cellars Cabernet Sauvignon at $13.99. Also pick up one carton Pacific low-sodium beef broth ($3.99), 1 yellow onion, 2 celery stalks, 1 garlic bulb, and a tube of tomato paste if needed.
+- [ ] Pasta. One small butternut squash ($2.49/lb), 365 whole milk ricotta (15 oz, $4.99), small wedge of Mitica 24-month Parmigiano Reggiano ($25.99/lb), and 1 small bag of 00 pasta flour as a top-up. Check for 2 eggs at home.
+- [ ] Optional cauliflower finish — plain Greek yogurt and shelled pistachios.
+- [ ] Pantry check pending. Kosher salt, bay leaf, optional nutmeg, olive oil and neutral searing oil.
 - [ ] Optional separate filling. 365 lump crab 8 oz ($29.99), jumbo lump ($39.99). Skip the premium for filled pasta.
+
+## At home · December 24 kitchen check
+
+- Braise — baby carrots, fresh thyme and black pepper. Use the baby carrots in place of two regular carrots.
+- Ravioli — fresh sage, a 4 oz (113 g) block of salted butter plus some extra butter, and 00 pasta flour. The flour remaining is unweighed, so buy one bag for the 200 g dough recipe. Taste the sauce before adding salt.
+- Vegetable — cauliflower, lemons and what appears to be fresh parsley. Check the herb before chopping.
+
+### Other ingredients available for this or another meal
+
+- Mint, blueberries, brown beech mushrooms, green onions, asparagus, mini sweet peppers (Jorge isn't a fan), kimchi. Green onions are separate from the yellow onion on the list.
+- Spices and seasonings — black pepper, cayenne, oregano, garlic granules, dried parsley, lemon pepper, Italian seasoning, dried basil, Ceylon cinnamon, ground ginger, dill weed, pumpkin pie spice, ground coriander, rosemary, chili powder and curry powder.
+- Toppings — chili crunch, poppy seeds and sesame seeds. Offer chili crunch on the side for Regina if she wants heat.
+- Left out of the meal plan — Sangria tomatoes and the unidentified purple-stemmed herb (possibly basil).
 
 ## Purchase log
 | Item | Brand/cut | Weight | Price | Status |
