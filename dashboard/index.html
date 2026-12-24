@@ -199,6 +199,7 @@
 .fillings main section:nth-child(2) .ingredient{padding:.42vh 0;font-size:2.22vh}
 .fillings main section:nth-child(2) article{height:3.8vh;margin:.3vh 0}
 .fillings main section:nth-child(2) article+div+article h1{color:#ddbc7f;font-size:2.9vh}
+.fillings.shaping main:before{content:"Dough ready to test · Both fillings finished. Keep them refrigerated until needed."}
 </style>
   </head>
   <body>
@@ -287,10 +288,34 @@
         let done = (i) => s.done.includes(i),
           note = (i) => (s.notes[i] ? "<p>" + esc(s.notes[i]) + "</p>" : "");
         document.body.classList.toggle("fillings",!!s.braise && !done(8))
+        const shaping=!!s.braise && done(6) && done(7) && !done(8);
+        document.body.classList.toggle("shaping",shaping);
         if (s.braise && !done(8)) {
           document.body.classList.add("braise");
           document.querySelector("strong").textContent="Ravioli fillings · Dinner at 7 PM";
           const line=(label,text)=>'<div class="ingredient"><b>'+label+'</b><span>'+text+'</span></div>';
+          if(shaping){
+            document.querySelector("strong").textContent="Roll & shape ravioli · Dinner at 7 PM";
+            document.querySelector("main").innerHTML=
+            '<section>'+title('Set up together','Ready to test')+
+            line('1 · Chill','Refrigerate the crab and squash fillings. Take out only what you need.')+
+            line('2 · Surface','Clear and dry the work surface.')+
+            line('3 · Two trays','Lightly flour both trays. Label one crab and one squash.')+note(0)+'</section>'+
+            '<section>'+title('Roll the dough','One quarter at a time')+
+            line('4 · Divide','Cut the dough into quarters. Keep three pieces wrapped.')+
+            line('5 · Roll','Roll one quarter into a thin sheet.')+
+            line('If springy','Wrap and rest another 10–15 minutes, then try again.')+'</section>'+
+            '<section>'+title('Fill & seal','About 10 g each')+
+            line('6 · Portion','Use about 10 g of filling per raviolo.')+
+            line('7 · Shape','Round for crab. Square for squash.')+
+            line('8 · Seal','Press air out around the filling. Seal the edges firmly.')+
+            line('9 · Chill','Refrigerate each tray as it fills.')+note(1)+'</section>'+
+            '<section>'+title('CAULIFLOWER','Oven Pro · 425°F')+
+            line('Prep','Halve through the stem. Cover and refrigerate.')+
+            line('6:10 PM','Brush with olive oil. Roast cut side down.')+
+            line('At 25 min','Check for a browned face, tender stem. Finish with lemon, parsley and toasted sesame.')+'</section>';
+            return;
+          }
           document.querySelector("main").innerHTML=
           '<section>'+title('Jorge · Crab','Round')+
           line('8 g cooked','Mince and soften shallot. Cool before mixing.')+
