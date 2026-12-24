@@ -196,6 +196,9 @@
       .fillings main section:nth-child(4){grid-area:3/2/4/3}
       .fillings main section:nth-child(n) .ingredient{grid-template-columns:10.5vw auto;font-size:2.45vh;padding:.8vh 0}
       .fillings #restClock{font-size:3.2vh}
+.fillings main section:nth-child(2) .ingredient{padding:.42vh 0;font-size:2.22vh}
+.fillings main section:nth-child(2) article{height:3.8vh;margin:.3vh 0}
+.fillings main section:nth-child(2) article+div+article h1{color:#ddbc7f;font-size:2.9vh}
 </style>
   </head>
   <body>
@@ -296,8 +299,10 @@
           line('Chill','Fold together gently. Keep refrigerated.')+note(0)+'</section>'+
           '<section>'+title('Dough rest · 3:51:43 PM','<span id="restClock">Rest</span>')+
           line('Keep wrapped','Room temperature. If springy, rest another 10–15 min.')+
-          line('Optional side','Halve a small cauliflower through the stem. Cover and refrigerate.')+
-          line('≈6:10 PM','Brush with oil. Oven Pro 425°F, cut side down. Check at 25 min. Finish with lemon, parsley and toasted sesame.')+'</section>'+
+          title('CAULIFLOWER','Oven Pro · 425°F')+
+          line('Prep now','Halve a small head through the stem. Cover and refrigerate.')+
+          line('6:10 PM','Brush with olive oil. Roast cut side down.')+
+          line('Check at 25 min','Look for a browned cut face and tender stem. Finish with lemon, parsley and toasted sesame.')+'</section>'+
           '<section>'+title('Regina · Butternut squash','Square')+
           line('Cool first','Squash is mashed. Spread thin and cool before mixing.')+
           line('95 g','Cooled roasted squash + 35 g drained ricotta.')+
@@ -601,7 +606,7 @@
           }
         });
         if (!finished()) {
-          film.src = "/live.m3u8";
+          film.src = "/live.m3u8?session="+Date.now();
           film.muted = true;
           play();
           const check = setInterval(() => {
@@ -630,7 +635,7 @@
               if (++attempts > 2) return fallback("stalled");
               lastFrame = Date.now();
               if (end > 3) film.currentTime = Math.max(0, end - 3);
-              if (attempts === 2) film.load();
+              if (attempts === 2) film.src="/live.m3u8?retry="+Date.now();
               play();
               report("retry");
             }
