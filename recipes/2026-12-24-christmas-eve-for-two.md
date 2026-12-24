@@ -50,10 +50,10 @@ Roll one quarter of the dough at a time, keeping the rest wrapped. Use about 10 
 
 ### D · Sweet pepper cauliflower
 
-Jorge and Regina chose D. Suggested batch for two. Use the same bare bake pan in the Our Place Wonder Oven Pro for two separate rounds, middle rack, no steam.
+Jorge and Regina chose D. Jorge confirmed one split pan at 375°F for the peppers and almonds. This replaces the separate rounds. Suggested batch for two in the Our Place Wonder Oven Pro, bare bake pan on the middle rack, no steam.
 
-1. **Almonds · Bake at 325°F.** Start with 25 g whole raw almonds. Check at 5 minutes, then every 1–2 minutes until fragrant and lightly golden. Check sliced almonds sooner. Skip toasting if already roasted. Cool off the pan. Reserve 15 g for blending and chop 10 g for topping.
-2. **Mini sweet peppers · Roast at 425°F.** Halve and seed 120 g mini sweet peppers. Toss with 5 g olive oil. Arrange skin side up on the same pan. Check at 12–15 minutes for blistered skin and soft flesh. Cool.
+1. **Peppers first.** Halve and seed 120 g mini sweet peppers. Toss with 5 g olive oil. Roast skin up on one side of the pan at 375°F, leaving the other side dry.
+2. **Almonds near the end.** Add 25 g whole raw almonds to the dry side. Check frequently and remove the almonds as soon as golden. Cool off the pan. Reserve 15 g for blending and chop 10 g for topping. Let the peppers soften and blister, then cool before blending.
 3. **Sauce.** Blend cooled peppers with the 15 g toasted almonds, a little garlic, 5 g lemon juice and 10 g olive oil. Salt to taste.
 4. **Cauliflower · 6:10 PM.** Allow preheat time after any dessert use, still pending. Roast cut side down at 425°F. Check at 25 minutes for a browned face and tender stem. Serve browned side up over the sauce. Top with crispy shallot, the reserved chopped almonds and optional chili crunch.
 

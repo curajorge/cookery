@@ -199,7 +199,7 @@
 .fillings main section:nth-child(2) .ingredient{padding:.42vh 0;font-size:2.48vh}
 .fillings main section:nth-child(2) article{height:3.8vh;margin:.3vh 0}
 .fillings main section:nth-child(2) article+div+article h1{color:#ddbc7f;font-size:2.9vh}
-.fillings.shaping main:before{content:"Wonder Oven Pro · Same bare bake pan, two rounds · Middle rack, no steam · Suggested batch for two"}
+.fillings.shaping main:before{content:"Both fillings ready · Keep chilled. Take out only what you need."}
 .fillings.shaping main section:nth-child(n) .ingredient{font-size:2.35vh;padding:.7vh 0;grid-template-columns:10vw auto}
 .fillings.shaping main section:nth-child(n) h1{font-size:3.05vh}
 </style>
@@ -297,24 +297,24 @@
           document.querySelector("strong").textContent="Ravioli fillings · Dinner at 7 PM";
           const line=(label,text)=>'<div class="ingredient"><b>'+label+'</b><span>'+text+'</span></div>';
           if(shaping){
-            document.querySelector("strong").textContent="D · Sweet pepper cauliflower · Dinner at 7 PM";
+            document.querySelector("strong").textContent="Roll & shape ravioli · Dinner at 7 PM";
             document.querySelector("main").innerHTML=
-            '<section>'+title('1 · Almonds','Bake · 325°F')+
-            line('25 g','Whole raw almonds on the bare pan. Skip toasting if already roasted.')+
-            line('Check at 5 min','Then every 1–2 min until fragrant and lightly golden. Check sliced almonds sooner.')+
-            line('Cool off pan','Set aside 15 g for blending. Chop the other 10 g for topping.')+'</section>'+
-            '<section>'+title('2 · Mini sweet peppers','Roast · 425°F')+
-            line('120 g','Halve and seed the peppers. Toss with 5 g olive oil.')+
-            line('Same pan','Arrange skin side up on the bare pan.')+
-            line('12–15 min','Check for blistered skins and soft flesh. Cool before blending.')+'</section>'+
-            '<section>'+title('3 · Blend the sauce','After cooling')+
-            line('Base','Cooled roasted peppers, 15 g toasted almonds and a little garlic.')+
-            line('Blend','Add 5 g lemon juice and 10 g olive oil. Blend until smooth. Salt to taste.')+
-            line('Oven plan','Dessert timing pending. Reserve the Oven Pro for cauliflower by 6:10 PM.')+'</section>'+
-            '<section>'+title('4 · Roast & plate','6:10 PM · 425°F')+
-            line('Cauliflower','Roast cut side down. Check at 25 min for a browned face and tender stem.')+
-            line('Plate','Spread sauce underneath. Set cauliflower browned side up.')+
-            line('Top','Crispy shallot, reserved 10 g chopped almonds and optional chili crunch.')+'</section>';
+            '<section>'+title('Set up together','Two trays')+
+            line('1 · Surface','Clear and dry the work surface.')+
+            line('2 · Trays','Lightly flour two trays. Label one crab and one squash.')+
+            line('3 · Divide','Quarter the dough. Keep three pieces wrapped.')+note(0)+'</section>'+
+            '<section>'+title('Roll thin','One portion at a time')+
+            line('4 · Flatten','Press one quarter into a flat piece.')+
+            line('5 · Roll','Roll into a thin sheet. Keep the remaining dough covered.')+
+            line('If springy','Wrap and let the dough relax before rolling again.')+'</section>'+
+            '<section>'+title('Fill & seal','10 g per raviolo')+
+            line('6 · Portion','Use about 10 g of filling per piece.')+
+            line('7 · Shape','Round for crab. Square for squash.')+
+            line('8 · Seal','Press out air around the filling. Seal edges firmly.')+
+            line('9 · Chill','Refrigerate each tray as it fills.')+note(1)+'</section>'+
+            '<section>'+title('Cauliflower · D','Sweet pepper sauce')+
+            line('375°F','Split pan. Peppers first. Add raw almonds to the dry side near the end. Check often. Remove almonds when golden.')+
+            line('6:10 PM','Roast cauliflower cut side down at 425°F. Check after 25 min.')+'</section>';
             return;
           }
           document.querySelector("main").innerHTML=
