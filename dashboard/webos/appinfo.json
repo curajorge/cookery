@@ -1,0 +1,11 @@
+{
+  "id": "com.curajorge.cookery.board",
+  "title": "Cookery",
+  "version": "1.0.0",
+  "type": "web",
+  "main": "index.html",
+  "vendor": "Cookery",
+  "resolution": "1920x1080",
+  "icon": "icon.png",
+  "screenSaverProperties": { "preferredType": 2 }
+}

@@ -45,8 +45,12 @@ The display requests a session-only screen wake lock on visible pages when the b
 
 Local render logs show page visibility, secure-context status, API availability and lock state at page events and every 30 seconds. A visible page does not prove that the panel is lit. A missing heartbeat alone cannot distinguish a suspended browser from a network outage.
 
-## Activity strip
+## Cookery for LG webOS
 
-The gold strip makes a twelve-second sweep. It is a muted H.264 loop without an audio track. The server embeds it directly into the display, so the open page can keep playing if the network drops. Gray indicates stale network data. Select Play activity strip only if autoplay is blocked. The server logs playback position, loops and frame count locally. These establish playback, not whether the TV will keep its panel on.
+The normal browser board uses a near-black background. Every 45 seconds the entire sheet shifts, the prep rows trade places and the header, timers and service notes move. These measures vary pixel exposure without changing TV settings. The previous narrow video strip did not prevent the C3 screensaver and has been retired.
 
-Playback pauses while hidden and ends after all tasks are checked or at the session deadline, whichever comes first. The default deadline is six hours after server start. Set CHEF_UNTIL to an absolute Unix time in seconds before starting to use a different end time. Close the tab to end the display early. Regenerate the supplied clip with Python and FFmpeg using `python3 activity.py` if needed.
+The separate app uses a local 24-second silent moving background behind a transparent live board. It requests LG's [Type 2 screensaver policy](https://webostv.developer.lge.com/develop/guides/screensaver) for video with UI. LG controls dimming and screensaver behavior. No Gallery mode, simulated input or panel setting changes. Full-screen video recognition and long-term display behavior require testing on the target TV.
+
+With the server running and CHEF_HOST set as above, run `bash package.sh` in this directory with Python, ImageMagick, FFmpeg and the webOS CLI installed. The temporary build includes the laptop address, so keep it private. Rebuild if the laptop address changes. Keep the server reachable from the TV. The app retries while connecting and pauses playback when hidden, when service is complete, or at the session deadline.
+
+Use the Developer Mode app on the TV to check the session and pair through the LG CLI. Verify the target model with `ares-device -d lg-c3 -i`. Check `ares-install -d lg-c3 -l` for an existing com.curajorge.cookery.board before installing. For a fresh install use `ares-install -d lg-c3 PATH_TO_IPK` then `ares-launch -d lg-c3 com.curajorge.cookery.board`. Check the laptop log for the TV's render receipt and shift reports with app=1. The package does not contain the controller credential or dinner state.

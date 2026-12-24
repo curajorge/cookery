@@ -10,8 +10,8 @@
       }
       body {
         margin: 0;
-        background: #141b1c;
-        color: #fcfbf2;
+        background: #030607;
+        color: #bdc3bf;
         font:
           2.1vh Arial,
           sans-serif;
@@ -40,23 +40,23 @@
       #status,
       small {
         font-size: 2vh;
-        color: #c5d2ce;
+        color: #99aaa4;
       }
       main {
         display: grid;
         grid-template-columns: 1fr 1fr;
         grid-template-rows: 34vh 34vh;
-        border-top: 1px solid #83918c;
+        border-top: 1px solid #42504b;
         margin: 1vh 0 0;
       }
       section {
         padding: 1.3vh 1.6vw 1vh 0;
-        border-bottom: 1px solid #83918c;
+        border-bottom: 1px solid #42504b;
         overflow: hidden;
         min-width: 0;
       }
       section:nth-child(even) {
-        border-left: 1px solid #83918c;
+        border-left: 1px solid #42504b;
         padding: 1.3vh 0 1vh 1.6vw;
       }
       article {
@@ -71,7 +71,7 @@
       }
       b,
       #clock {
-        color: #ffd387;
+        color: #c2a46b;
       }
       article b {
         font-size: 2.1vh;
@@ -80,7 +80,7 @@
         display: grid;
         grid-template-columns: 7.2vw 11.2vw auto;
         align-items: baseline;
-        border-top: 1px solid #364345;
+        border-top: 1px solid #24302d;
         padding: 0.62vh 0;
         line-height: 1.18;
       }
@@ -90,17 +90,17 @@
         font-weight: bold;
       }
       .row span:last-child {
-        color: #d5e1dc;
+        color: #abb8b3;
       }
       p {
         margin: 0.8vh 0;
         line-height: 1.25;
-        color: #ffdb9c;
+        color: #c6ae81;
         overflow-wrap: anywhere;
       }
       #timers {
         height: 7vh;
-        border-bottom: 1px solid #87918c;
+        border-bottom: 1px solid #42504b;
       }
       #timers b {
         font-size: 2.9vh;
@@ -154,51 +154,76 @@
           font-size: 3vw;
         }
       }
+      #sheet {
+        transition: transform 7s ease-in-out;
+      }
+      @media (min-aspect-ratio: 6/5) {
+        body {
+          overflow: hidden;
+        }
+      }
+      #sheet {
+        display: flex;
+        flex-direction: column;
+      }
+      #sheet.reverse #timers {
+        order: -1;
+      }
+      #sheet.reverse header {
+        order: 2;
+      }
+      #sheet.reverse footer {
+        order: 1;
+      }
+      #sheet.reverse main {
+        order: 0;
+      }
+      #sheet.reverse #menu {
+        order: -2;
+      }
+      #sheet.reverse main section:nth-child(-n + 2) {
+        order: 1;
+      }
     </style>
   </head>
   <body>
-    <header>
-      <strong>Christmas Eve &nbsp; / &nbsp; Kitchen prep</strong
-      ><span id="status">Miami</span><span id="clock"></span>
-    </header>
-    <video
-      id="activity"
-      muted
-      loop
-      playsinline
-      preload="auto"
-      aria-label="Kitchen activity, twelve second sweep"
-      style="width: 100%; height: 1vh; object-fit: fill; display: block"
-      src="data:video/mp4;base64,ACTIVITY_MP4"
-    ></video>
-    <button
-      hidden
-      id="enable"
-      style="position: absolute; top: 7vh; right: 22vw; font-size: 2vh"
-    >
-      Play activity strip
-    </button>
-    <main>
-      <section></section>
-      <section></section>
-      <section></section>
-      <section></section>
-    </main>
-    <div id="timers"></div>
-    <footer></footer>
-    <div id="menu">
-      <span><b>6:00</b> &nbsp; Crab ravioli & charred cauliflower</span
-      ><span
-        ><b>6:15</b> &nbsp; Red wine beef · Butternut ravioli with sage brown
-        butter</span
-      >
+    <div id="sheet">
+      <header>
+        <strong>Christmas Eve &nbsp; / &nbsp; Kitchen prep</strong
+        ><span id="status">Miami</span><span id="clock"></span>
+      </header>
+      <main>
+        <section></section>
+        <section></section>
+        <section></section>
+        <section></section>
+      </main>
+      <div id="timers"></div>
+      <footer></footer>
+      <div id="menu">
+        <span><b>6:00</b> &nbsp; Crab ravioli & charred cauliflower</span
+        ><span
+          ><b>6:15</b> &nbsp; Red wine beef · Butternut ravioli with sage brown
+          butter</span
+        >
+      </div>
     </div>
     <script>
+      const embedded = window.parent !== window && location.search === "?app";
+      if (embedded) document.body.style.background = "transparent";
+
       /* INSERT_TASKS */
       const el = (id) => document.getElementById(id),
         esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-      let s = JSON.parse(localStorage.getItem("eve") || "null"),
-        offset = Number(localStorage.getItem("offset")),
+      function restore(k) {
+        try {
+          return localStorage.getItem(k);
+        } catch (e) {
+          return null;
+        }
+      }
+      let s = JSON.parse(restore("eve") || "null"),
+        offset = Number(restore("offset")),
         last = 0,
         rev,
         reported = false;
@@ -444,79 +469,50 @@
         reportScreen("pagehide");
       });
       setInterval(() => reportScreen("pulse"), 30000);
-      const strip = el("activity");
       const stopAt = Number("SESSION_UNTIL_MS");
-      let loops = 0,
-        previous = 0,
-        blocked = false;
-      function videoReport(event) {
-        const q = new URLSearchParams({
-          video: event,
-          pos: strip.currentTime.toFixed(2),
-          loops,
-          paused: +strip.paused,
-          frames: strip.getVideoPlaybackQuality
-            ? strip.getVideoPlaybackQuality().totalVideoFrames
-            : strip.webkitDecodedFrameCount || 0,
-          t: Math.floor(Date.now() / 1000),
-        });
-        fetch("/render?" + q, { cache: "no-store" }).catch(() => {});
-      }
       function finished() {
         return (
           Date.now() + offset >= stopAt ||
           !!(s && s.done.length === tasks.length)
         );
       }
-      function playStrip() {
-        if (finished() || document.hidden) {
-          strip.pause();
-          return;
-        }
-        if (!strip.paused) return;
-        strip.muted = true;
-        strip
-          .play()
-          .then(() => {
-            blocked = false;
-            el("enable").hidden = true;
-            videoReport("play");
-          })
-          .catch((e) => {
-            blocked = true;
-            el("enable").hidden = false;
-            videoReport(e.name);
-          });
+      let position = 0;
+      function shiftBoard() {
+        const [x, y] = [
+          [-1.35, -1.1],
+          [1.2, 0.7],
+          [-0.6, 1.55],
+          [1.45, -0.7],
+          [0, 0.3],
+        ][position++ % 5];
+        const blocks = document.querySelectorAll("#sheet>*,main>section");
+        const before = Array.from(blocks, (b) => b.getBoundingClientRect());
+        const swap = position % 2 === 1 && innerWidth > innerHeight;
+        el("sheet").classList.toggle("reverse", swap);
+        blocks.forEach((b, i) => {
+          const after = b.getBoundingClientRect();
+          if (b.parentElement.tagName === "MAIN") return;
+          if (b.animate)
+            b.animate(
+              [
+                {
+                  transform:
+                    "translateY(" + (before[i].top - after.top) + "px)",
+                },
+                { transform: "translateY(0)" },
+              ],
+              { duration: 1300, easing: "ease-in-out" },
+            );
+        });
+        el("sheet").style.transform = "translate(" + x + "vw," + y + "vh)";
+        fetch("/render?shift=" + position + "&app=" + Number(embedded)).catch(
+          () => {},
+        );
       }
-      el("enable").onclick = playStrip;
-      strip.addEventListener("timeupdate", () => {
-        if (previous - strip.currentTime > 6) {
-          loops++;
-          if (loops <= 2) videoReport("loop");
-        }
-        previous = strip.currentTime;
-      });
-      strip.addEventListener("error", () => videoReport("error"));
-      document.addEventListener("visibilitychange", playStrip);
-      window.addEventListener("pageshow", playStrip);
-      window.addEventListener("pagehide", () => strip.pause());
-      const mediaCheck = setInterval(() => {
-        if (finished()) {
-          strip.pause();
-          strip.style.display = "none";
-          el("enable").hidden = true;
-          if (screenLock) screenLock.release().catch(() => {});
-          clearInterval(mediaCheck);
-          videoReport("end");
-          return;
-        }
-        if (!blocked && strip.paused && !document.hidden) playStrip();
-        strip.style.filter = Date.now() - last > 7000 ? "grayscale(1)" : "none";
-      }, 1000);
-      setTimeout(() => videoReport("sample"), 3800);
+      setInterval(shiftBoard, 45000);
       setInterval(() => {
-        if (!finished()) videoReport("pulse");
-      }, 30000);
+        if (finished() && screenLock) screenLock.release().catch(() => {});
+      }, 10000);
       async function poll() {
         try {
           let r = await fetch("/state", { cache: "no-store" }),
@@ -527,11 +523,22 @@
           last = Date.now();
           offset = x.now * 1000 - last;
           delete x.now;
+          if (embedded)
+            window.parent.postMessage(
+              {
+                cookery: true,
+                until: stopAt,
+                done: x.done.length === tasks.length,
+              },
+              "*",
+            );
           if (!reported || JSON.stringify(s) !== JSON.stringify(x)) {
             s = x;
             draw();
-            localStorage.setItem("eve", JSON.stringify(s));
-            localStorage.setItem("offset", offset);
+            try {
+              localStorage.setItem("eve", JSON.stringify(s));
+              localStorage.setItem("offset", offset);
+            } catch (e) {}
           }
           tick();
           if (!reported)

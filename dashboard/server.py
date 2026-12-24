@@ -15,12 +15,10 @@ if source == root or source in root.parents:
 os.chdir(root)
 Path('url').write_text('http://' + host + ':8080')
 
-import base64
 until_ms = int(os.environ.get('CHEF_UNTIL', time.time()+6*3600))*1000
-activity = base64.b64encode((source/'activity.mp4').read_bytes()).decode('ascii')
 
 def page(name):
-    return (source / name).read_text().replace('ACTIVITY_MP4', activity).replace('SESSION_UNTIL_MS',str(until_ms)).replace('/* INSERT_TASKS */', '\n' + (source / 'plan.js').read_text()).encode()
+    return (source / name).read_text().replace('SESSION_UNTIL_MS',str(until_ms)).replace('/* INSERT_TASKS */', '\n' + (source / 'plan.js').read_text()).encode()
 key = Path('key')
 if not key.exists():
     key.write_text(secrets.token_urlsafe(24))
