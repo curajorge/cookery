@@ -200,15 +200,15 @@
 .fillings main section:nth-child(2) article{height:3.8vh;margin:.3vh 0}
 .fillings main section:nth-child(2) article+div+article h1{color:#ddbc7f;font-size:2.9vh}
 .fillings.shaping main:before{display:none}
-.fillings.shaping main{grid-template-columns:50% 50%;grid-template-rows:75vh}
-.fillings.shaping main section:nth-child(1){grid-area:1/1/2/2;padding:0 1.3vw 0 0}
-.fillings.shaping main section:nth-child(2){grid-area:1/2/2/3;border-left:1px solid #45504c;padding:0 0 0 1.3vw}
-.fillings.shaping main section:nth-child(3){grid-area:2/1/3/3;border:0;padding:1.3vh 0;font-size:2.13vh}
-.choice{height:13.8vh;padding:1.75vh 0;border-top:1px solid #405051;line-height:1.2;font-size:2.48vh}
-.choice h1{display:flex;justify-content:space-between;align-items:baseline;font-size:2.85vh;margin:0 0 1vh}
-.choice h1 b{font: bold 2.08vh Arial}
-.fillings.shaping main section p{font-size:2.13vh;margin:.75vh 0}
-.fillings.shaping main section article{height:4vh}
+.fillings.shaping main{display:block;height:75vh}
+.fillings.shaping main section:first-child{height:100%;padding:0;border:0}
+.layers{display:flex;align-items:center;justify-content:space-between;height:8vh;font-size:2.6vh;color:#dabc85}
+.layers small{font-size:2.1vh}
+.plate{display:grid;grid-template-columns:23% 31% 29% 17%;align-items:center;height:11.9vh;border-top:1px solid #43514d;font-size:2.6vh;line-height:1.28}
+.plate>span{padding-right:1.5vw}
+.plate>span:last-child{padding-right:0;color:#c4b48b}
+.plate h1{font-size:2.9vh;margin:0}
+.plate.labels{font-size:2.25vh;height:6vh;color:#97bcb2;font-weight:bold}
 </style>
   </head>
   <body>
@@ -304,21 +304,16 @@
           document.querySelector("strong").textContent="Ravioli fillings · Dinner at 7 PM";
           const line=(label,text)=>'<div class="ingredient"><b>'+label+'</b><span>'+text+'</span></div>';
           if(shaping){
-            document.querySelector("strong").textContent="Dinner at 7 PM · Choose your pair";
-            const choice=(name,profile,method)=>'<div class="choice"><h1>'+name+'<b>'+profile+'</b></h1>'+method+'</div>';
+            document.querySelector("strong").textContent="Roasted cauliflower · Dinner at 7 PM";
+            const plate=(id,name,base,crunch,flavor)=>'<div class="plate"><h1><b>'+id+'</b> · '+name+'</h1><span>'+base+'</span><span>'+crunch+'</span><span>'+flavor+'</span></div>';
             document.querySelector("main").innerHTML=
-            '<section>'+title('Ravioli sauces','')+
-            choice('1 · Lemon butter','Crab · Bright & silky','Salted butter, pasta water, lemon juice and zest')+
-            choice('2 · Sage brown butter','Squash · Nutty & crisp','Salted butter, sage leaves')+
-            choice('3 · Shallot & thyme','Both · Mellow & savory','Shallot, salted butter, thyme, pasta water, lemon juice')+
-            choice('4 · Scallion & cayenne','Crab · Fresh, gentle heat','Salted butter, pasta water, cayenne, scallion greens, lemon juice')+
-            choice('5 · Parmesan & black pepper','Squash · Creamy','Salted butter, pasta water, Parmesan, black pepper')+'</section>'+
-            '<section>'+title('Cauliflower','')+
-            choice('A · Lemon & sesame','Golden · Bright','Olive oil, salt, coriander, garlic powder, black pepper, lemon juice, parsley, toasted sesame')+
-            choice('B · Parmesan crust','Crisp · Peppery','Olive oil, salt, black pepper, Parmesan')+
-            choice('C · Chili crunch','Red flecks · Spicy & tangy','Olive oil, salt, chili crunch, lemon juice')+
-            choice('D · Mint & scallion','Green herbs · Fresh','Olive oil, salt, mint, scallion greens, lemon juice')+
-            choice('E · Curry & ginger','Golden · Warm','Olive oil, salt, curry powder, ground ginger, lemon juice')+'</section>';
+            '<section><div class="layers">Blended sauce below · Roasted cauliflower browned face up · Crunch on top<small>Ingredients unconfirmed</small></div>'+
+            '<div class="plate labels"><span>Five options</span><span>Sauce base</span><span>Crunch & garnish</span><span>Flavor</span></div>'+
+            plate('A','Lemon ricotta','Whipped ricotta, lemon zest, olive oil','Toasted almonds, crispy shallot, parsley','Creamy, bright, nutty')+
+            plate('B','Golden garlic','Roasted garlic, cauliflower trimmings, olive oil, lemon','Crisp garlic, toasted sesame, scallion','Silky, savory')+
+            plate('C','Green herb','Parsley, mint, lemon, olive oil','Toasted almonds, crispy shallot','Fresh, sharp, herbal')+
+            plate('D','Sweet pepper','Roasted mini sweet peppers, almond, garlic, olive oil','Crisp shallot, toasted almond, chili flakes from chili crunch','Sweet, smoky, gentle heat')+
+            plate('E','Warm spice','Roasted squash, curry, ginger, lemon','Toasted sesame, crispy shallot','Warm, sweet, earthy')+'</section>';
             return;
           }
           document.querySelector("main").innerHTML=
