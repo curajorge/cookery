@@ -1,0 +1,212 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Dinner controls</title>
+<style>
+  body {
+    margin: 1em auto;
+    padding: 0 4%;
+    max-width: 620px;
+    background: #091f25;
+    color: #fff9e9;
+    font: 18px Arial;
+  }
+  h1,
+  h2 {
+    font-family: Georgia;
+    color: #ffcb79;
+  }
+  input,
+  button {
+    font: inherit;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.65em;
+    margin: 4px 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  button {
+    background: #7be3d6;
+    color: #09242a;
+    font-weight: bold;
+  }
+  input[type="checkbox"] {
+    width: 25px;
+    height: 25px;
+    vertical-align: middle;
+  }
+  label {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid #436066;
+  }
+  label:has(:checked) {
+    color: #92aaaa;
+    text-decoration: line-through;
+  }
+  #sync {
+    position: sticky;
+    top: 0;
+    background: #13353c;
+    padding: 12px;
+  }
+  form {
+    margin-bottom: 15px;
+  }
+  #live div {
+    padding: 10px 0;
+  }
+  #live b {
+    display: block;
+    font-size: 24px;
+  }
+  input[type="text"] {
+    width: 70%;
+  }
+  input[type="number"] {
+    width: 35%;
+  }
+</style>
+<h1>Christmas Eve</h1>
+<div id="sync">Connecting…</div>
+<h2>Timers</h2>
+<div id="live"></div>
+<form id="timer">
+  <input
+    name="label"
+    required
+    maxlength="16"
+    placeholder="Timer name"
+  /><br /><input type="number" name="min" min="0" max="720" placeholder="Min" />
+  <input type="number" name="sec" min="0" max="59" placeholder="Sec" />
+  <button>Start</button>
+</form>
+<h2>Cook notes</h2>
+<div id="notes"></div>
+<h2>Prep & service</h2>
+<div id="list"></div>
+<script>
+  /* INSERT_TASKS */
+  const $ = (id) => document.getElementById(id),
+    names = ["Jorge", "Regina", "Both"];
+  const headers = { Authorization: "Bearer " + location.hash.slice(1) };
+  let state,
+    offset = 0,
+    until = 0;
+  async function update(op, id, value) {
+    try {
+      let r = await fetch("/edit", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ op, id, value }),
+      });
+      if (!r.ok) throw Error();
+      await read();
+      return true;
+    } catch (e) {
+      until = Date.now() + 5000;
+      $("sync").textContent =
+        "Change failed. Check connection, pairing or timer limit.";
+      read();
+      return false;
+    }
+  }
+  tasks.forEach(([i, time, name], j) => {
+    let row = document.createElement("label"),
+      box = document.createElement("input");
+    box.type = "checkbox";
+    box.id = "t" + j;
+    box.onchange = async () => {
+      let val = box.checked;
+      box.disabled = true;
+      if (!(await update("task", j, val))) box.checked = !val;
+      box.disabled = false;
+    };
+    row.append(box, " " + time + " · " + names[i] + " · " + name);
+    $("list").append(row);
+  });
+  names.slice(0, 2).forEach((name, i) => {
+    let f = document.createElement("form");
+    f.innerHTML =
+      '<input maxlength=70 type=text placeholder="' +
+      name +
+      '"> <button>Save</button>';
+    let input = f.firstChild;
+    input.oninput = () => (input.dataset.dirty = "y");
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      if (await update("note", i, input.value)) delete input.dataset.dirty;
+    };
+    $("notes").append(f);
+  });
+  $("timer").onsubmit = async (e) => {
+    e.preventDefault();
+    let f = e.target,
+      k = f.label.value.trim(),
+      n = 60 * Number(f.min.value) + Number(f.sec.value);
+    if (!k || !n || n > 43200)
+      return alert("Enter a name and 1 second to 720 minutes.");
+    if (
+      state &&
+      Object.hasOwn(state.timers, k) &&
+      !confirm("Restart " + k + "?")
+    )
+      return;
+    if (await update("start", k, n)) f.reset();
+  };
+  function tick() {
+    if (!state) return;
+    Object.entries(state.timers).forEach(([k, v], i) => {
+      let n = Math.max(
+        0,
+        Math.ceil(v.end ? v.end - (Date.now() + offset) / 1000 : v.left),
+      );
+      $("count" + i).textContent =
+        k +
+        " · " +
+        (n
+          ? Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0")
+          : "Ready") +
+        (v.end ? "" : " paused");
+    });
+  }
+  async function read() {
+    try {
+      let r = await fetch("/state", { headers, cache: "no-store" });
+      if (!r.ok) throw Error();
+      let s = await r.json();
+      if (state && state.now > s.now) return;
+      offset = s.now * 1000 - Date.now();
+      if (Date.now() > until)
+        $("sync").textContent =
+          "Connected · " + s.done.length + " of " + tasks.length + " done";
+      tasks.forEach((_, i) => ($("t" + i).checked = s.done.includes(i)));
+      document.querySelectorAll("#notes input").forEach((x, i) => {
+        if (!x.dataset.dirty && document.activeElement !== x)
+          x.value = s.notes[i];
+      });
+      if (!state || JSON.stringify(s.timers) !== JSON.stringify(state.timers)) {
+        $("live").textContent = "";
+        Object.entries(s.timers).forEach(([k, v], i) => {
+          let row = document.createElement("div");
+          row.innerHTML = '<b id="count' + i + '"></b>';
+          for (let op of [v.end ? "pause" : "resume", "clear"]) {
+            let b = document.createElement("button");
+            b.textContent = op;
+            b.onclick = () => update(op, k);
+            row.append(b, " ");
+          }
+          $("live").append(row);
+        });
+      }
+      state = s;
+      tick();
+    } catch (e) {
+      $("sync").textContent = "Offline or missing pairing link";
+    }
+  }
+  read();
+  setInterval(read, 1800);
+  setInterval(tick, 500);
+</script>

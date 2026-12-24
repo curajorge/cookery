@@ -1,0 +1,409 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Christmas Eve · Prep sheet</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #141b1c;
+        color: #fcfbf2;
+        font:
+          2.1vh Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        padding: 2.4vh 3vw;
+      }
+      header,
+      article,
+      footer,
+      #timers {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header {
+        height: 7vh;
+      }
+      strong {
+        font:
+          bold 4.1vh Georgia,
+          serif;
+      }
+      #clock {
+        font-size: 4vh;
+      }
+      #status,
+      small {
+        font-size: 2vh;
+        color: #c5d2ce;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 34vh 34vh;
+        border-top: 2px solid #ddd;
+        margin: 1vh 0 0;
+      }
+      section {
+        padding: 1.3vh 1.6vw 1vh 0;
+        border-bottom: 1px solid #83918c;
+        overflow: hidden;
+        min-width: 0;
+      }
+      section:nth-child(even) {
+        border-left: 1px solid #83918c;
+        padding: 1.3vh 0 1vh 1.6vw;
+      }
+      article {
+        height: 4.7vh;
+        margin-bottom: 0.6vh;
+      }
+      h1 {
+        margin: 0;
+        font:
+          bold 3.35vh Georgia,
+          serif;
+      }
+      b,
+      #clock {
+        color: #ffd387;
+      }
+      article b {
+        font-size: 2.1vh;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 7.2vw 11.2vw auto;
+        align-items: baseline;
+        border-top: 1px solid #364345;
+        padding: 0.62vh 0;
+        line-height: 1.18;
+      }
+      .row span:first-child {
+        text-align: right;
+        padding-right: 1.25vw;
+        font-weight: bold;
+      }
+      .row span:last-child {
+        color: #d5e1dc;
+      }
+      p {
+        margin: 0.8vh 0;
+        line-height: 1.25;
+        color: #ffdb9c;
+        overflow-wrap: anywhere;
+      }
+      #timers {
+        height: 7vh;
+        border-bottom: 1px solid #87918c;
+      }
+      #timers b {
+        font-size: 2.9vh;
+      }
+      .due {
+        background: #903126;
+        padding: 0.4vh;
+      }
+      footer {
+        height: 6vh;
+      }
+      footer b {
+        margin-right: 0.4vw;
+      }
+      #menu {
+        display: flex;
+        justify-content: space-between;
+        font-size: 2.3vh;
+      }
+      @media (max-aspect-ratio: 6/5) {
+        body {
+          font-size: 3.7vw;
+        }
+        header,
+        footer,
+        #timers,
+        #menu {
+          height: auto;
+          flex-wrap: wrap;
+          gap: 1vh;
+        }
+        main {
+          display: block;
+        }
+        section,
+        section:nth-child(even) {
+          height: auto;
+          border-left: 0;
+          padding: 2vh 0;
+        }
+        .row {
+          grid-template-columns: 19vw 28vw auto;
+        }
+        h1,
+        strong,
+        #clock {
+          font-size: 5vw;
+        }
+        article b,
+        #status {
+          font-size: 3vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Christmas Eve &nbsp; / &nbsp; Kitchen prep</strong
+      ><span id="status">Miami</span><span id="clock"></span>
+    </header>
+    <main>
+      <section></section>
+      <section></section>
+      <section></section>
+      <section></section>
+    </main>
+    <div id="timers"></div>
+    <footer></footer>
+    <div id="menu">
+      <span><b>6:00</b> &nbsp; Crab ravioli & charred cauliflower</span
+      ><span
+        ><b>6:15</b> &nbsp; Red wine beef · Butternut ravioli with sage brown
+        butter</span
+      >
+    </div>
+    <script>
+      /* INSERT_TASKS */
+      const el = (id) => document.getElementById(id),
+        esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      let s = JSON.parse(localStorage.getItem("eve") || "null"),
+        offset = Number(localStorage.getItem("offset")),
+        last = 0,
+        rev,
+        reported = false;
+      function title(name, owner) {
+        return "<article><h1>" + name + "</h1><b>" + owner + "</b></article>";
+      }
+      function rows(items) {
+        return items
+          .map(
+            (row) =>
+              '<div class="row">' +
+              row.map((x) => "<span>" + x + "</span>").join("") +
+              "</div>",
+          )
+          .join("");
+      }
+      function draw() {
+        if (!s) return;
+        let done = (i) => s.done.includes(i),
+          note = (i) => (s.notes[i] ? "<p>" + esc(s.notes[i]) + "</p>" : "");
+        let panels = [
+          title(
+            "Beef · Dutch oven",
+            "Jorge · " + (done(0) ? "Sear done" : "First"),
+          ) +
+            rows([
+              ["325°F", "Main oven", "Regular bake · set out a clean plate"],
+              [
+                "1,361 g",
+                "Chuck · 3 lb",
+                "Leave whole, check seasoning, pat dry",
+              ],
+              ["12 g", "Kosher salt", "If unseasoned · 0.9% of meat weight"],
+              ["15 g", "Neutral oil", "Heat in the Dutch oven"],
+              [
+                "4–5 min",
+                "Each broad side",
+                "Sear edges, then transfer to plate",
+              ],
+            ]) +
+            (note(0) || "<p>Target 1:45 PM · Covered pot in the oven.</p>"),
+          title(
+            "Vegetables · Bowl 1",
+            "Regina · " + (done(1) ? "Prep done" : "First"),
+          ) +
+            rows([
+              ["250 g", "Yellow onion", "Peel and dice"],
+              ["150 g", "Baby carrots", "Dice evenly"],
+              ["100 g", "Celery", "Trim and dice"],
+              ["500 g", "Combined", "Suggested dice ≈ 1 cm throughout"],
+              ["7–9 min", "After the sear", "Soften together in the beef pot"],
+            ]) +
+            (note(1) ||
+              "<p>Drain ricotta in the fridge. Keep the crab cold.</p>"),
+          title("Sauce & aromatics", "Regina prep · Both cook") +
+            rows([
+              ["12 g", "Garlic", "Chop · bowl 2, separate from veg"],
+              ["30 g", "Tomato paste", "Add with garlic · cook 2 min"],
+              [
+                "375 ml",
+                "Bogle Cabernet",
+                "Scrape pot · reduce by half, 10–15 min",
+              ],
+              [
+                "4 sprigs",
+                "Thyme",
+                "Return beef · add herbs and 1 bay if handy",
+              ],
+              ["500 ml", "Beef broth", "Low sodium · pour halfway up beef"],
+            ]) +
+            "<p>Bring to a gentle simmer, cover and braise at 325°F.</p>",
+          title("Squash · Oven Pro", "Regina · 2:00") +
+            rows([
+              ["300 g", "Butternut", "Peel · 2 cm cubes · 6 g olive oil"],
+              ["400°F", "25–35 min", "Roast until soft, mash and cool"],
+            ]) +
+            title("Fresh pasta dough", "Jorge · 2:15") +
+            rows([
+              ["200 g", "Tipo 00 flour", "Mix with 100 g beaten egg"],
+              ["8–10 min", "Knead", "Wrap · rest 30–45 min · label trays"],
+            ]),
+        ];
+        function later(i) {
+          if (i === undefined)
+            return title("Complete", "") + "<p>Station clear</p>";
+          let [person, time, name, body, prep] = tasks[i];
+          return (
+            title(
+              name,
+              ["Jorge", "Regina", "Together"][person] + " · " + time,
+            ) +
+            "<p>" +
+            prep +
+            "</p><div>" +
+            body +
+            "</div>" +
+            (person === 2 ? note(0) + note(1) : note(person))
+          );
+        }
+        if (done(0) && done(1) && done(2) && done(3)) {
+          let queue = tasks.map((_, i) => i).filter((i) => !done(i));
+          panels = [0, 1, 2, 3].map((i) => later(queue[i]));
+        } else if (done(2)) panels[2] = later(3);
+        document.querySelectorAll("section").forEach((box, i) => {
+          box.innerHTML = panels[i];
+          if (innerWidth / innerHeight > 1.2) {
+            let pad = 0.62;
+            while (box.scrollHeight > box.clientHeight && pad > 0.06) {
+              pad -= 0.07;
+              box
+                .querySelectorAll(".row")
+                .forEach((r) => (r.style.padding = pad + "vh 0"));
+            }
+          }
+        });
+        document.querySelector("footer").innerHTML = [
+          "Squash",
+          "Dough",
+          "Rest & fill",
+          "Shape",
+          "Beef check",
+          "Cauliflower",
+        ]
+          .map(
+            (x, i) =>
+              "<div><b>" +
+              ["2:00", "2:15", "2:45", "3:15", "4:30", "5:10"][i] +
+              "</b>" +
+              x +
+              "</div>",
+          )
+          .join("");
+      }
+      const fmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+      });
+      function tick() {
+        let now = Date.now() + offset;
+        el("clock").textContent = fmt.format(now);
+        el("status").textContent =
+          Date.now() - last > 7000
+            ? "Offline · saved view"
+            : "Miami · " + s.done.length + " / " + tasks.length + " done";
+        let list = Object.entries(s ? s.timers : {});
+        el("timers").style.fontSize = list.length > 2 ? "2.4vh" : "3vh";
+        el("timers").innerHTML = list.length
+          ? list
+              .map(([k, v]) => {
+                let n = Math.max(
+                  0,
+                  Math.ceil(v.end ? v.end - now / 1000 : v.left),
+                );
+                return (
+                  '<div style="max-width:' +
+                  100 / list.length +
+                  '%;overflow-wrap:anywhere" class="' +
+                  (n ? "" : "due") +
+                  '">' +
+                  esc(k) +
+                  " <b>" +
+                  (n
+                    ? Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0")
+                    : "Ready") +
+                  "</b>" +
+                  (v.end ? "" : " paused") +
+                  "</div>"
+                );
+              })
+              .join("")
+          : "<b>Timers</b><span>No timers running</span>";
+      }
+      async function poll() {
+        try {
+          let r = await fetch("/state", { cache: "no-store" }),
+            x = await r.json();
+          if (last && x.now * 1000 < last + offset) return;
+          if (rev && rev !== x.rev) return location.reload();
+          rev = x.rev;
+          last = Date.now();
+          offset = x.now * 1000 - last;
+          delete x.now;
+          if (!reported || JSON.stringify(s) !== JSON.stringify(x)) {
+            s = x;
+            draw();
+            localStorage.setItem("eve", JSON.stringify(s));
+            localStorage.setItem("offset", offset);
+          }
+          tick();
+          if (!reported)
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                fetch(
+                  "/render?w=" +
+                    innerWidth +
+                    "&h=" +
+                    innerHeight +
+                    "&height=" +
+                    document.body.scrollHeight +
+                    "&panels=" +
+                    document.querySelectorAll("section").length +
+                    "&rows=" +
+                    document.querySelectorAll(".row").length +
+                    "&clip=" +
+                    Math.max(
+                      ...Array.from(document.querySelectorAll("section")).map(
+                        (b) => b.scrollHeight - b.clientHeight,
+                      ),
+                    ),
+                );
+                reported = true;
+              }),
+            );
+        } catch (e) {}
+      }
+      draw();
+      tick();
+      const ticker = setInterval(tick, 500),
+        poller = setInterval(poll, 1800);
+      poll();
+    </script>
+  </body>
+</html>
