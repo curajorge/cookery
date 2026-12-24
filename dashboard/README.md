@@ -47,13 +47,13 @@ Local render logs show page visibility, secure-context status, API availability 
 
 ## Cookery for LG webOS
 
-The normal browser board uses a near-black background. Every 45 seconds the entire sheet shifts, the prep rows trade places and the header, timers and service notes move. These measures vary pixel exposure without changing TV settings. The previous narrow video strip did not prevent the C3 screensaver and has been retired.
+The normal browser board uses a near-black background. The numbered steps stay fixed. The sheet drifts at most three pixels per axis over a three-minute cycle. These measures vary pixel exposure without changing TV settings. The previous narrow video strip did not prevent the C3 screensaver and has been retired.
 
 The separate app uses a local 24-second silent moving background behind a transparent live board. It requests LG's [Type 2 screensaver policy](https://webostv.developer.lge.com/develop/guides/screensaver) for video with UI. LG controls dimming and screensaver behavior. No Gallery mode, simulated input or panel setting changes. Full-screen video recognition and long-term display behavior require testing on the target TV.
 
 With the server running and CHEF_HOST set as above, run `bash package.sh` in this directory with Python, ImageMagick, FFmpeg and the webOS CLI installed. The temporary build includes the laptop address, so keep it private. Rebuild if the laptop address changes. Keep the server reachable from the TV. The app retries while connecting and pauses playback when hidden, when service is complete, or at the session deadline.
 
-Use the Developer Mode app on the TV to check the session and pair through the LG CLI. Verify the target model with `ares-device -d lg-c3 -i`. Check `ares-install -d lg-c3 -l` for an existing com.curajorge.cookery.board before installing. For a fresh install use `ares-install -d lg-c3 PATH_TO_IPK` then `ares-launch -d lg-c3 com.curajorge.cookery.board`. Check the laptop log for the TV's render receipt and shift reports with app=1. The package does not contain the controller credential or dinner state.
+Use the Developer Mode app on the TV to check the session and pair through the LG CLI. Verify the target model with `ares-device -d lg-c3 -i`. Check `ares-install -d lg-c3 -l` for an existing com.curajorge.cookery.board before installing. For a fresh install use `ares-install -d lg-c3 PATH_TO_IPK` then `ares-launch -d lg-c3 com.curajorge.cookery.board`. Check the laptop log for the TV's render receipt and playback status. The package does not contain the controller credential or dinner state.
 
 ## Live TV stream
 
