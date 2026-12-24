@@ -261,7 +261,11 @@
       .braise main section:nth-child(4){height:18vh}
       .braise main section:nth-child(3) .ingredient{font-size:2.14vh;padding:.55vh 0}
       .braise main section:nth-child(4) p{margin:.3vh 0}
-    </style>
+.braise main section:nth-child(n) .ingredient{font-size:2.65vh;line-height:1.25;padding:1vh 0;grid-template-columns:11vw 1fr}
+.braise main section:nth-child(n+3) .ingredient{font-size:2.48vh;grid-template-columns:9vw 1fr}
+.braise main section:nth-child(4) p{font-size:2.8vh}
+.braise main section:nth-child(4) h1{font-size:3vh}
+</style>
   </head>
   <body>
     <video
@@ -359,54 +363,18 @@
             text +
             "</span></div>";
           document.querySelector("main").innerHTML =
-            "<section>" +
-            title("Jorge · Beef & oil", done(0) ? "Seared" : "Dutch oven") +
-            line("Beef", "1,882 g bone-in English cut · likely short ribs") +
-            line(
-              "Salt",
-              "Only if unseasoned and unsalted · start with 12 g total on meaty sides (estimate). Already salted? Add none.",
-            ) +
-            line("15 g", "Neutral oil · heat in the Dutch oven") +
-            note(0) +
-            "</section>" +
-            "<section>" +
-            title(
-              "Jorge · Dice the vegetables",
-              done(1) ? "Prepped" : "Keep groups separate",
-            ) +
-            line(
-              "Bowl 1 · Dice",
-              "250 g yellow onion + 150 g baby carrots + 100 g celery. Combine all three.",
-            ) +
-            line("Bowl 2", "12 g chopped garlic + 30 g tomato paste") +
-            line("Wine jug", "375 ml Bogle Cabernet") +
-            line("Broth jug", "500 ml low-sodium beef broth · fill halfway up meat") +
-            line("Herbs", "4 thyme sprigs + 1 optional bay leaf") +
-            title("Regina · Butternut squash", "Oven Pro") +
-            line("300 g peeled","2 cm cubes · 6 g olive oil · 400°F for 25–35 min when ready") +
-            note(1) +
-            "</section>" +
-            "<section>" +
-            title("At the stove", "325°F · Regular bake") +
-            line(
-              "1 · Sear",
-              "Pat dry. Brown meaty sides in batches without crowding. Remove ribs.",
-            ) +
-            line("2 · Soften", "Pour off excess fat, keep a thin film. Bowl 1 for 7–9 min, then bowl 2 for 2 min.") +
-            line(
-              "3 · Wine",
-              "Scrape the pot. Reduce wine by half, about 10–15 min.",
-            ) +
-            line(
-              "4 · Braise",
-              "Beef + herbs. Broth halfway up. Simmer, cover, then oven.",
-            ) +
-            line("5 · Check","2½ h after oven entry. If not fork-tender, cover and retry every 15–20 min.")+
-            line("6 · Sauce","Lift out ribs. Strain, skim fat, reduce to coat a spoon. Taste before salting.")+
-            "</section>" +
-            "<section>" +
-            title("Crab ravioli", "") +
-            "<p>Taste check passed · Season with lemon</p>0.5 g lemon zest per 100 g drained crab. Keep chilled.</section>";
+            '<section>'+title('Finishing the sear','1,882 g · Bone-in English cut')+
+            line('1 · Reserve','Finish browning. Lift out the ribs and save the juices.')+
+            line('2 · Medium heat','Keep about 15 g fat and the browned bits. Pour off excess.')+note(0)+'</section>'+
+            '<section>'+title('Build the sauce','Regina · Check the dice')+
+            line('3 · 7–9 min','Soften 250 g diced onion, 150 g carrots and 100 g celery together.')+
+            line('4 · 2 min','Stir in 12 g chopped garlic and 30 g tomato paste.')+
+            line('5 · 10–15 min','Pour in 375 mL Cabernet (≈370 g). Scrape up the browned bits. Reduce wine by half.')+note(1)+'</section>'+
+            '<section>'+title('Return the ribs','Dutch oven')+
+            line('6 · Bone down','Return ribs and juices. Add 4 thyme sprigs and 1 optional bay leaf.')+
+            line('7 · Broth','Use just enough low-sodium beef broth to reach halfway up the ribs. About 500 mL available.')+
+            line('8 · Cover','Bring to a gentle simmer. Cover tightly. Move to the main oven at 325°F, regular bake.')+'</section>'+
+            '<section>'+title('First tenderness check','')+'<p>2 h 30 min after actual oven entry</p>Record the oven time when the covered pot goes in.</section>';
           return;
         }
         document.body.classList.remove("braise");

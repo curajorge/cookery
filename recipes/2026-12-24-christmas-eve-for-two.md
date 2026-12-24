@@ -8,20 +8,22 @@ Jorge confirmed 1,882 g bone-in English-cut beef, likely short ribs. Seasoning a
 
 ### Red wine braise · Start with the beef
 
+At about 2:14 PM Miami time, Jorge was finishing the sear. Regina planned to start dicing. Vegetable readiness and oven entry were unconfirmed.
+
 | Group | Amount | Preparation |
 | --- | --- | --- |
 | Jorge · Beef | 1,882 g | Bone-in English cut. Pat dry. |
 | Kosher salt | 12 g total, estimated | Only for unseasoned beef with no salt added. Spread over the meaty surfaces. If salted, brined, enhanced, seasoned or uncertain, add none now. |
 | Neutral oil | 15 g | Heat in the Dutch oven. |
-| Jorge · Bowl 1 | 250 g yellow onion, 150 g baby carrots, 100 g celery | Dice together. |
+| Regina planned · Bowl 1 | 250 g yellow onion, 150 g baby carrots, 100 g celery | Dice together. |
 | Bowl 2 | 12 g garlic, 30 g tomato paste | Chop garlic. |
-| Wine | 375 ml Bogle Cabernet | Keep separate from broth. |
+| Wine | 375 mL Bogle Cabernet (about 370 g) | Keep separate from broth. |
 | Broth | 500 ml low-sodium beef broth on hand | Use only as needed for depth. |
 | Herbs | 4 thyme sprigs, 1 optional bay leaf | Add with the beef. |
 
-1. Preheat to 325°F regular bake. Brown the meaty sides in uncrowded batches in the Dutch oven. Transfer each batch to a plate. Pour off excess rendered fat, leaving a thin film and the browned bits.
+1. Preheat to 325°F regular bake. Brown the meaty sides in uncrowded batches in the Dutch oven. Transfer each batch to a plate. Pour off excess rendered fat, leaving about 15 g fat and the browned bits. Lower to medium heat.
 2. Soften bowl 1 for 7–9 minutes. Stir in bowl 2 for 2 minutes. Deglaze with wine, scrape the pot and reduce by half, roughly 10–15 minutes.
-3. Nestle the ribs in a single layer where possible. Return the juices and add herbs. Add broth until the combined liquid reaches halfway up the meat. Bring to a gentle simmer, cover tightly and transfer to the oven. Record that actual time as the start.
+3. Nestle the ribs bone-side down in a single layer where possible. Return the juices and add herbs. Add broth until the combined liquid reaches halfway up the meat. Bring to a gentle simmer, cover tightly and transfer to the oven. Record that actual time as the start.
 4. Allow roughly 2½–3½ hours, depending on thickness. First check after 2½ hours in the oven. If needed, replenish evaporated liquid with hot broth. Use tenderness to determine when to stop.
 
 ### 1:45–3 PM · Squash and pasta dough
