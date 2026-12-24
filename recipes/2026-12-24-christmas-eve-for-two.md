@@ -28,7 +28,7 @@ At about 2:14 PM Miami time, Jorge was finishing the sear. Regina planned to sta
 
 ### 1:45–3 PM · Squash and pasta dough
 
-- **Regina** — When ready, select Roast on the Wonder Oven Pro. Use automatic preheat and a bake pan on the middle rack without steam. Roast 300 g peeled butternut squash in 2 cm cubes with 6 g olive oil at 400°F for 25–35 minutes. Turn halfway. Check at 25 minutes and allow 5–10 more minutes if needed until mashable. Mash warm, then spread thinly to cool before adding ricotta and Parmesan. Keep the main oven at 325°F for the beef.
+- **Regina** — When ready, select Roast on the Wonder Oven Pro. Use automatic preheat and a bake pan on the middle rack without steam. Weigh 300 g raw butternut squash after peeling and seeding, before roasting. Roast in 2 cm cubes with 6 g olive oil at 400°F for 25–35 minutes. Turn halfway. Check at 25 minutes and allow 5–10 more minutes if needed until mashable. Mash warm, then spread thinly to cool before adding ricotta and Parmesan. Keep the main oven at 325°F for the beef.
 - Make a well in 200 g tipo 00 flour. Add 100 g beaten egg weighed without shells. Combine and knead for 8–10 minutes until smooth. Wrap and rest the dough for 30–45 minutes. Dust two trays with flour and label the trays by filling.
 
 ### 3–4:30 PM · Fill and shape

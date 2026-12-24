@@ -32,7 +32,7 @@ const tasks = [
     "2:00",
     "Roast squash",
     "Oven Pro 400°F for 25–35 min. Mash and cool.",
-    "300 g squash in 2 cm cubes · 6 g olive oil",
+    "300 g raw peeled and seeded squash in 2 cm cubes · 6 g olive oil",
   ],
   [
     0,
