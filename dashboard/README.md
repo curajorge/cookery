@@ -44,3 +44,9 @@ Scan pair.png from the private runtime directory on the same trusted Wi-Fi. The 
 The display requests a session-only screen wake lock on visible pages when the browser exposes the API in a secure context and permission is already granted. It never prompts. On return to the page, the board refreshes state, updates countdowns and checks the lock again. The LAN HTTP page on the tested LG browser reported an insecure context and no wake-lock API. If the screen saver appears, use the remote to return to the open page. Leave panel protections enabled.
 
 Local render logs show page visibility, secure-context status, API availability and lock state at page events and every 30 seconds. A visible page does not prove that the panel is lit. A missing heartbeat alone cannot distinguish a suspended browser from a network outage.
+
+## Activity strip
+
+The gold strip makes a twelve-second sweep. It is a muted H.264 loop without an audio track. The server embeds it directly into the display, so the open page can keep playing if the network drops. Gray indicates stale network data. Select Play activity strip only if autoplay is blocked. The server logs playback position, loops and frame count locally. These establish playback, not whether the TV will keep its panel on.
+
+Playback pauses while hidden and ends after all tasks are checked or at the session deadline, whichever comes first. The default deadline is six hours after server start. Set CHEF_UNTIL to an absolute Unix time in seconds before starting to use a different end time. Close the tab to end the display early. Regenerate the supplied clip with Python and FFmpeg using `python3 activity.py` if needed.

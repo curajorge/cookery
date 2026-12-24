@@ -46,7 +46,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         grid-template-rows: 34vh 34vh;
-        border-top: 2px solid #ddd;
+        border-top: 1px solid #83918c;
         margin: 1vh 0 0;
       }
       section {
@@ -161,6 +161,23 @@
       <strong>Christmas Eve &nbsp; / &nbsp; Kitchen prep</strong
       ><span id="status">Miami</span><span id="clock"></span>
     </header>
+    <video
+      id="activity"
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-label="Kitchen activity, twelve second sweep"
+      style="width: 100%; height: 1vh; object-fit: fill; display: block"
+      src="data:video/mp4;base64,ACTIVITY_MP4"
+    ></video>
+    <button
+      hidden
+      id="enable"
+      style="position: absolute; top: 7vh; right: 22vw; font-size: 2vh"
+    >
+      Play activity strip
+    </button>
     <main>
       <section></section>
       <section></section>
@@ -374,7 +391,7 @@
         );
       }
       async function stayAwake(event) {
-        if (pending) return;
+        if (pending || finished()) return;
         if (document.visibilityState !== "visible" || screenLock) {
           reportScreen(event);
           return;
@@ -427,6 +444,79 @@
         reportScreen("pagehide");
       });
       setInterval(() => reportScreen("pulse"), 30000);
+      const strip = el("activity");
+      const stopAt = Number("SESSION_UNTIL_MS");
+      let loops = 0,
+        previous = 0,
+        blocked = false;
+      function videoReport(event) {
+        const q = new URLSearchParams({
+          video: event,
+          pos: strip.currentTime.toFixed(2),
+          loops,
+          paused: +strip.paused,
+          frames: strip.getVideoPlaybackQuality
+            ? strip.getVideoPlaybackQuality().totalVideoFrames
+            : strip.webkitDecodedFrameCount || 0,
+          t: Math.floor(Date.now() / 1000),
+        });
+        fetch("/render?" + q, { cache: "no-store" }).catch(() => {});
+      }
+      function finished() {
+        return (
+          Date.now() + offset >= stopAt ||
+          !!(s && s.done.length === tasks.length)
+        );
+      }
+      function playStrip() {
+        if (finished() || document.hidden) {
+          strip.pause();
+          return;
+        }
+        if (!strip.paused) return;
+        strip.muted = true;
+        strip
+          .play()
+          .then(() => {
+            blocked = false;
+            el("enable").hidden = true;
+            videoReport("play");
+          })
+          .catch((e) => {
+            blocked = true;
+            el("enable").hidden = false;
+            videoReport(e.name);
+          });
+      }
+      el("enable").onclick = playStrip;
+      strip.addEventListener("timeupdate", () => {
+        if (previous - strip.currentTime > 6) {
+          loops++;
+          if (loops <= 2) videoReport("loop");
+        }
+        previous = strip.currentTime;
+      });
+      strip.addEventListener("error", () => videoReport("error"));
+      document.addEventListener("visibilitychange", playStrip);
+      window.addEventListener("pageshow", playStrip);
+      window.addEventListener("pagehide", () => strip.pause());
+      const mediaCheck = setInterval(() => {
+        if (finished()) {
+          strip.pause();
+          strip.style.display = "none";
+          el("enable").hidden = true;
+          if (screenLock) screenLock.release().catch(() => {});
+          clearInterval(mediaCheck);
+          videoReport("end");
+          return;
+        }
+        if (!blocked && strip.paused && !document.hidden) playStrip();
+        strip.style.filter = Date.now() - last > 7000 ? "grayscale(1)" : "none";
+      }, 1000);
+      setTimeout(() => videoReport("sample"), 3800);
+      setInterval(() => {
+        if (!finished()) videoReport("pulse");
+      }, 30000);
       async function poll() {
         try {
           let r = await fetch("/state", { cache: "no-store" }),
