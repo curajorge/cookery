@@ -4,20 +4,34 @@
 
 ## Cooking plan
 
-This schedule assumes a single 3 lb (1,361 g) boneless chuck roast. Check the package before salting. The August short ribs inspired the red wine sauce. The new plan uses two separate ravioli fillings.
+Jorge confirmed 1,882 g bone-in English-cut beef, likely short ribs. Seasoning and actual oven entry time are unconfirmed. Keep the original aromatics and wine. Bone weight and pot shape make total weight a poor basis for scaling salt or liquid.
 
-### 12:45–1:45 PM · Start the braise
+### Red wine braise · Start with the beef
 
-- **Jorge** — Set the main oven to 325°F, regular bake. Pat the chuck dry and weigh out 12 g kosher salt for a 3 lb unseasoned roast (0.9% of actual meat weight). Season all sides. Heat 15 g neutral oil in the Dutch oven. Brown both broad sides for 4–5 minutes each, then sear the edges. Transfer to a plate.
-- **Regina** — Drain the ricotta in the fridge and keep the crab cold. Dice 250 g yellow onion, 150 g baby carrots and 100 g celery. Chop 12 g garlic. Set out 30 g tomato paste, 375 ml Bogle Cabernet, 500 ml low-sodium beef broth, 4 thyme sprigs and 1 bay leaf if available.
-- **Together** — Soften the onions, carrots and celery in the pot for 7–9 minutes. Stir in garlic and tomato paste for 2 minutes. Add the wine, scrape up the browned bits and simmer until roughly half remains, about 10–15 minutes. Return the beef with the herbs. Add just enough broth to reach halfway up the meat. Bring to a gentle simmer, cover and transfer to the oven. Aim for 1:45 PM, ideally by 2 PM.
+| Group | Amount | Preparation |
+| --- | --- | --- |
+| Jorge · Beef | 1,882 g | Bone-in English cut. Pat dry. |
+| Kosher salt | 12 g total, estimated | Only for unseasoned beef with no salt added. Spread over the meaty surfaces. If salted, brined, enhanced, seasoned or uncertain, add none now. |
+| Neutral oil | 15 g | Heat in the Dutch oven. |
+| Jorge · Bowl 1 | 250 g yellow onion, 150 g baby carrots, 100 g celery | Dice together. |
+| Bowl 2 | 12 g garlic, 30 g tomato paste | Chop garlic. |
+| Wine | 375 ml Bogle Cabernet | Keep separate from broth. |
+| Broth | 500 ml low-sodium beef broth on hand | Use only as needed for depth. |
+| Herbs | 4 thyme sprigs, 1 optional bay leaf | Add with the beef. |
+
+1. Preheat to 325°F regular bake. Brown the meaty sides in uncrowded batches in the Dutch oven. Transfer each batch to a plate. Pour off excess rendered fat, leaving a thin film and the browned bits.
+2. Soften bowl 1 for 7–9 minutes. Stir in bowl 2 for 2 minutes. Deglaze with wine, scrape the pot and reduce by half, roughly 10–15 minutes.
+3. Nestle the ribs in a single layer where possible. Return the juices and add herbs. Add broth until the combined liquid reaches halfway up the meat. Bring to a gentle simmer, cover tightly and transfer to the oven. Record that actual time as the start.
+4. Allow roughly 2½–3½ hours, depending on thickness. First check after 2½ hours in the oven. If needed, replenish evaporated liquid with hot broth. Use tenderness to determine when to stop.
 
 ### 1:45–3 PM · Squash and pasta dough
 
-- In the Our Place Oven Pro, roast 300 g peeled butternut squash in 2 cm cubes with 6 g olive oil at 400°F for 25–35 minutes until soft. Mash, spread thinly and cool. Keep the main oven at 325°F for the beef.
+- **Regina** — When ready, in the Our Place Oven Pro, roast 300 g peeled butternut squash in 2 cm cubes with 6 g olive oil at 400°F for 25–35 minutes until soft. Mash, spread thinly and cool. Keep the main oven at 325°F for the beef.
 - Knead 200 g tipo 00 flour and 100 g beaten egg for 8–10 minutes. Wrap and rest the dough for 30–45 minutes. Dust two trays with flour and label the trays by filling.
 
 ### 3–4:30 PM · Fill and shape
+
+Crab taste check passed. Use 0.5 g lemon zest per 100 g drained crab and keep chilled. Drain ricotta in the fridge.
 
 Suggested starting amounts for a small batch of each. Weigh the squash after roasting and the ricotta after draining.
 
@@ -28,9 +42,9 @@ Suggested starting amounts for a small batch of each. Weigh the squash after roa
 
 Roll one quarter of the dough at a time, keeping the rest wrapped. Use about 10 g filling per piece, press out air and seal. Refrigerate each tray as it fills. Freeze surplus ravioli in a single layer, then bag when firm. Keep unused crab chilled.
 
-### 4:30–5:40 PM · Check tenderness and finish the vegetables
+### From oven entry + 2½ hours · Check tenderness and finish the vegetables
 
-- Check the thickest part of the beef after 2 hours 45 minutes. A probe should slide in easily, often near 195–205°F, with little carryover in the liquid. If it resists, cover and check again every 15–20 minutes. Once tender, hold covered with some juices at 140°F or above. Strain and skim the remaining liquid, then simmer until it coats a spoon. Taste before salting.
+- Check the thickest meat away from the bone. It should be fork-tender. A probe should slide in easily, often near 195–205°F, with little carryover in the liquid. If it resists, cover and check again every 15–20 minutes. Once tender, lift out the ribs and hold covered with some juices at 140°F or above. Strain and skim the remaining liquid, then simmer until it coats a spoon. Taste after reducing before adding any salt.
 - If serving the cauliflower, halve a small head through the stem. Brush with olive oil and roast cut side down at 425°F in the Oven Pro starting around 5:10 PM. Check after 25 minutes for a browned face and tender stem. Finish with lemon, parsley and toasted sesame seeds. Serve on a shared plate.
 
 ### 5:40–6:15 PM · Serve in two rounds

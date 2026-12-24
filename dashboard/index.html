@@ -255,6 +255,12 @@
       .braise section p {
         font-size: 2.1vh;
       }
+      .braise section:nth-child(2) .ingredient{padding:.52vh 0;font-size:2.36vh}
+      .braise section:nth-child(1) .ingredient{font-size:2.35vh}
+      .braise main section:nth-child(3){height:56vh}
+      .braise main section:nth-child(4){height:18vh}
+      .braise main section:nth-child(3) .ingredient{font-size:2.14vh;padding:.55vh 0}
+      .braise main section:nth-child(4) p{margin:.3vh 0}
     </style>
   </head>
   <body>
@@ -355,17 +361,17 @@
           document.querySelector("main").innerHTML =
             "<section>" +
             title("Jorge · Beef & oil", done(0) ? "Seared" : "Dutch oven") +
-            line("Beef", "Confirm the cut and weight. Pat dry.") +
+            line("Beef", "1,882 g bone-in English cut · likely short ribs") +
             line(
               "Salt",
-              "Only if unseasoned · weight in grams × 0.009 (0.9%)",
+              "Only if unseasoned and unsalted · start with 12 g total on meaty sides (estimate). Already salted? Add none.",
             ) +
             line("15 g", "Neutral oil · heat in the Dutch oven") +
             note(0) +
             "</section>" +
             "<section>" +
             title(
-              "Regina · Prep in this order",
+              "Jorge · Dice the vegetables",
               done(1) ? "Prepped" : "Keep groups separate",
             ) +
             line(
@@ -374,29 +380,33 @@
             ) +
             line("Bowl 2", "12 g chopped garlic + 30 g tomato paste") +
             line("Wine jug", "375 ml Bogle Cabernet") +
-            line("Broth jug", "500 ml low-sodium beef broth · use as needed") +
+            line("Broth jug", "500 ml low-sodium beef broth · fill halfway up meat") +
             line("Herbs", "4 thyme sprigs + 1 optional bay leaf") +
+            title("Regina · Butternut squash", "Oven Pro") +
+            line("300 g peeled","2 cm cubes · 6 g olive oil · 400°F for 25–35 min when ready") +
             note(1) +
             "</section>" +
             "<section>" +
             title("At the stove", "325°F · Regular bake") +
             line(
               "1 · Sear",
-              "Brown broad sides 4–5 min each, then edges. Set aside.",
+              "Pat dry. Brown meaty sides in batches without crowding. Remove ribs.",
             ) +
-            line("2 · Soften", "Bowl 1 for 7–9 min. Add bowl 2 for 2 min.") +
+            line("2 · Soften", "Pour off excess fat, keep a thin film. Bowl 1 for 7–9 min, then bowl 2 for 2 min.") +
             line(
               "3 · Wine",
               "Scrape the pot. Reduce wine by half, about 10–15 min.",
             ) +
             line(
               "4 · Braise",
-              "Return beef with herbs. Add broth halfway up meat. Simmer, cover and move to oven.",
+              "Beef + herbs. Broth halfway up. Simmer, cover, then oven.",
             ) +
+            line("5 · Check","2½ h after oven entry. If not fork-tender, cover and retry every 15–20 min.")+
+            line("6 · Sauce","Lift out ribs. Strain, skim fat, reduce to coat a spoon. Taste before salting.")+
             "</section>" +
             "<section>" +
             title("Crab ravioli", "") +
-            "<p>Taste check passed · Season with lemon</p>0.5 g lemon zest per 100 g drained crab.<br><br>Keep chilled.</section>";
+            "<p>Taste check passed · Season with lemon</p>0.5 g lemon zest per 100 g drained crab. Keep chilled.</section>";
           return;
         }
         document.body.classList.remove("braise");
@@ -444,7 +454,7 @@
           .map(
             (x, i) =>
               "<div><b>" +
-              ["2:00", "2:15", "2:45", "3:15", "4:30", "5:10"][i] +
+              ["2:00", "2:15", "2:45", "3:15", "Oven + 2½ h", "5:10"][i] +
               "</b>" +
               x +
               "</div>",
