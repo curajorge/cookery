@@ -280,12 +280,12 @@
           document.querySelector("strong").textContent="Fresh pasta · Dinner at 7 PM";
           const line=(label,text)=>'<div class="ingredient"><b>'+label+'</b><span>'+text+'</span></div>';
           document.querySelector("main").innerHTML=
-          '<section>'+title('Fresh pasta dough','Next')+
-          line('1 · Flour','200 g tipo 00 flour. Make a well in the center.')+
-          line('2 · Egg','100 g beaten egg, weighed without shells. Pour into the well.')+
-          line('3 · Combine','Draw flour in gradually until the dough comes together.')+
-          line('4 · Knead','8–10 minutes, until smooth.')+
-          line('5 · Rest','Wrap tightly and rest for 30–45 minutes.')+
+          '<section>'+title('KitchenAid · Fresh pasta','Speed 2')+
+          line('1 · Flour','200 g tipo 00 flour in the mixer bowl.')+
+          line('2 · Egg','Add 100 g beaten egg, weighed without shells.')+
+          line('3 · Flat beater','Speed 2 for about 30 seconds. Stop the mixer.')+
+          line('4 · Dough hook','Switch to the hook. Speed 2 for 2 minutes. Finish by hand until smooth and cohesive.')+
+          line('5 · Wrap tightly','<b style="font-size:3.1vh">REST 30–45 MIN</b> at room temperature.')+
           line('6 · Roll','Work with one quarter at a time. Keep the rest covered.')+note(0)+'</section>'+
           '<section>'+title('Dinner goal · 7:00 PM','Miami')+'Keep crab chilled until ready to mix.</section>'+
           '<section>'+title('Butternut squash',done(4)?'Done':'Status unknown')+
@@ -327,7 +327,7 @@
             '<section>'+title('Fresh pasta','Dough')+
             line('200 g','Tipo 00 flour. Make a well in the center.')+
             line('100 g','Beaten egg without shells. Mix into the flour well.')+
-            line('8–10 min','Knead until smooth.')+
+            line('Speed 2','Flat beater ≈30 sec, hook 2 min. Finish by hand.')+
             line('30–45 min','Wrap and rest.')+
             line('Roll','Work with ¼ at a time. Keep the rest covered.')+note(0)+'</section>';
           return;
@@ -539,6 +539,7 @@
           if (failed) return;
           failed = true;
           report(reason);
+          if(reason!=="stop")setTimeout(async function reconnect(){if(finished())return;try{const r=await fetch("/live.m3u8",{cache:"no-store"});const list=await r.text();const ids=Array.from(list.matchAll(/live([0-9]+)\.ts/g));if(ids.length && Math.abs(Number(ids[ids.length-1][1])-(Date.now()+offset)/1000)<16){location.reload();return}}catch{}setTimeout(reconnect,15000)},15000);
           sheet.style.visibility = "visible";
           film.style.display = "none";
           film.pause();

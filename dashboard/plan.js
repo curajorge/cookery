@@ -38,7 +38,7 @@ const tasks = [
     0,
     "2:15",
     "Knead pasta dough",
-    "Knead for 8–10 min. Wrap and rest 30–45 min.",
+    "KitchenAid speed 2 · flat beater 30 sec, hook 2 min. Finish by hand. Wrap and rest 30–45 min at room temperature.",
     "200 g tipo 00 · 100 g beaten egg",
   ],
   [
