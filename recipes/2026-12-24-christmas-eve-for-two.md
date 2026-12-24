@@ -8,7 +8,14 @@ Status: brainstorming / pre-dinner, 2026-12-23. Dinner December 24. First Nocheb
 - Small cauliflower halved, deeply browned cut face, tender center, sauce and crunchy garnish. Sauce undecided; consider lemon yogurt or tahini, capers, pistachios, herbs. Inspiration: Bala Baya, Apricity, Doya.
 
 ## Whole Foods shopping session — December 24
-Candidates, not purchases: short ribs, dry red wine, beef stock, mirepoix, garlic, tomato paste, herbs; squash, ricotta, Parmesan, sage, unsalted butter, eggs, pasta flour; cauliflower, lemon, optional sauce/garnishes; optional lump crab. Check pantry before buying. Evaluate products live from photos/labels, quantities, price and quality; avoid redundant ingredients. No purchases confirmed yet.
+Draft for two with a few extra ravioli to freeze. No purchases confirmed. Online pickup prices can differ from shelf prices.
+
+- [ ] Butcher first. Ask for 2–2½ lb thick, English-cut bone-in beef short ribs. Pickup listing sold out. If the counter is out, consider 1½ lb boneless chuck roast ($10.99/lb) cut into two large portions.
+- [ ] Braise. One 750 ml bottle dry red, one carton Pacific low-sodium beef broth ($3.99), 1 yellow onion, 2 carrots, 2 celery stalks, 1 garlic bulb, fresh thyme and a tube of tomato paste if needed.
+- [ ] Pasta. One small butternut squash ($2.49/lb), 365 whole milk ricotta (15 oz, $4.99), small wedge of Mitica 24-month Parmigiano Reggiano ($25.99/lb), fresh sage (0.5 oz, $2.69). Check for 200 g flour, 2 eggs and 1 stick unsalted butter at home.
+- [ ] Vegetable. One small organic cauliflower ($4.43), 1 lemon, parsley. Suggested finish only if chosen — plain Greek yogurt and shelled pistachios.
+- [ ] Pantry check pending. Kosher salt, black pepper, bay leaf, optional nutmeg, olive oil and neutral searing oil.
+- [ ] Optional separate filling. 365 lump crab 8 oz ($29.99), jumbo lump ($39.99). Skip the premium for filled pasta.
 
 ## Purchase log
 | Item | Brand/cut | Weight | Price | Status |
