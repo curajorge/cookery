@@ -60,6 +60,11 @@ def change(a):
         Path('new').write_text(json.dumps(s))
         os.replace('new', state)
 
+def revision():
+    return max(int((source / n).stat().st_mtime) for n in ['index.html', 'plan.js'])
+
+# Keep the TV player in place while the separate headless renderer refreshes.
+player_revision = int(os.environ.get('CHEF_PLAYER_REV',revision()))
 class H(BaseHTTPRequestHandler):
     timeout = 5
 
@@ -96,7 +101,7 @@ class H(BaseHTTPRequestHandler):
             if p.endswith('.ts') and self.client_address[0]==tv:print('TV segment',p,flush=True)
             return
         if p == '/state':
-            return self.reply(json.dumps(dict(json.loads(state.read_text()), now=time.time(), rev=max((int((source / n).stat().st_mtime) for n in ['index.html', 'plan.js'])))).encode(), 'application/json')
+            return self.reply(json.dumps(dict(json.loads(state.read_text()), now=time.time(), rev=player_revision if self.client_address[0]==tv and os.environ.get('CHEF_PLAYER_REV') else revision())).encode(), 'application/json')
         if p == '/':
             self.reply(page('index.html'), 'text/html')
         elif p == '/render':

@@ -60,3 +60,9 @@ Use the Developer Mode app on the TV to check the session and pair through the L
 For the browser TV feed, set CHEF_UNTIL to the same Unix deadline in both shells and use the same private CHEF_DATA. Start server.py, then run `node stream.cjs` with playwright-core available to Node, Chromium installed (override CHROMIUM if needed) and FFmpeg on PATH. Open the server root on the TV after live.m3u8 appears. Select Full screen on the TV to expand the video. The ordinary HTML board remains available at /?source.
 
 The encoder renders only the dashboard in a dedicated headless page at 1920 × 1080. It samples four frames per second and outputs silent 24 fps H.264 in rolling one-second HLS segments in the private runtime directory. Expect several seconds of latency for timers and task changes. The TV falls back to live HTML if media fails. Stop the encoder with Ctrl+C or let it reach the deadline. Use a fresh runtime directory for a new dinner. Playback telemetry verifies progress, not long-term screensaver behavior.
+
+### Hands-free changes
+
+For streaming, set CHEF_PLAYER_REV to the existing TV player's numeric revision before starting the server. The TV keeps that revision while the laptop renderer reloads on layout changes. Tasks, notes and timers update through normal polling. The beef sheet remains until all four braise tasks are checked. The renderer acknowledges each change after drawing. Save server stdout to a private log and run `python3 receipt.py PATH_TO_LOG` to correlate those receipts with TV segment requests and playback time. Use a fresh log for each streaming session. Estimates assume one-second segments and a continuous player timeline. They do not confirm what is on the physical panel.
+
+Updated player code checks for stalls and tries seeking toward the live edge before falling back to HTML. A pinned player only receives new player code on its next load.

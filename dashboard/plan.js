@@ -2,9 +2,9 @@ const tasks = [
   [
     0,
     "First",
-    "Sear the chuck",
+    "Sear the beef",
     "325°F regular bake • Pat dry. Check seasoning before salting. Brown 4–5 min per side, then edges.",
-    "3 lb chuck · 12 g salt if unseasoned · 15 g oil",
+    "Confirm cut and weight · 0.9% salt only if unseasoned · 15 g oil",
   ],
   [
     1,

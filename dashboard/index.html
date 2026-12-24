@@ -184,6 +184,77 @@
       #sheet.reverse main section:nth-child(-n + 2) {
         order: 1;
       }
+      .braise footer,
+      .braise #menu {
+        display: none;
+      }
+      .braise main {
+        grid-template-columns: 61% 39%;
+        grid-template-rows: 29vh 45vh;
+      }
+      .braise main section:nth-child(1) {
+        grid-area: 1/1;
+      }
+      .braise main section:nth-child(2) {
+        grid-area: 2/1;
+      }
+      .braise main section:nth-child(3) {
+        grid-area: 1/2/3/3;
+      }
+      .braise main section:nth-child(4) {
+        grid-area: 2/2;
+        align-self: end;
+        height: 25vh;
+      }
+      .braise main section:nth-child(n) {
+        border: 0;
+        border-bottom: 1px solid #44514f;
+        padding: 1vh 1.3vw 0 0;
+        font-size: 2.38vh;
+        line-height: 1.25;
+      }
+      .braise main section:nth-child(n + 3) {
+        padding-left: 1.5vw;
+        border-left: 1px solid #44514f;
+      }
+      .braise main section:nth-child(3) {
+        height: 49vh;
+      }
+      .braise main section:nth-child(4) {
+        font-size: 2.06vh;
+      }
+      .braise main section:nth-child(4) h1 {
+        font-size: 2.7vh;
+      }
+      .braise .ingredient {
+        display: grid;
+        grid-template-columns: 11vw 1fr;
+        padding: 0.84vh 0;
+        font-size: 2.55vh;
+        border-top: 1px solid #263230;
+      }
+      .braise section:nth-child(3) .ingredient {
+        grid-template-columns: 7.7vw 1fr;
+        font-size: 2.26vh;
+      }
+      .braise #sheet.reverse main {
+        grid-template-columns: 39% 61%;
+      }
+      .braise #sheet.reverse main section:nth-child(-n + 2) {
+        grid-column: 2;
+        padding-left: 1.5vw;
+      }
+      .braise #sheet.reverse main section:nth-child(n + 3) {
+        grid-column: 1;
+        border-left: 0;
+        border-right: 1px solid #44514f;
+      }
+      .braise #sheet.reverse main section:nth-child(3) {
+        grid-row: 1/3;
+      }
+      .braise section p {
+        font-size: 2.1vh;
+      }
     </style>
   </head>
   <body>
@@ -271,68 +342,66 @@
         if (!s) return;
         let done = (i) => s.done.includes(i),
           note = (i) => (s.notes[i] ? "<p>" + esc(s.notes[i]) + "</p>" : "");
-        let panels = [
-          title(
-            "Beef · Dutch oven",
-            "Jorge · " + (done(0) ? "Sear done" : "First"),
-          ) +
-            rows([
-              ["325°F", "Main oven", "Regular bake · set out a clean plate"],
-              [
-                "1,361 g",
-                "Chuck · 3 lb",
-                "Leave whole, check seasoning, pat dry",
-              ],
-              ["12 g", "Kosher salt", "If unseasoned · 0.9% of meat weight"],
-              ["15 g", "Neutral oil", "Heat in the Dutch oven"],
-              [
-                "4–5 min",
-                "Each broad side",
-                "Sear edges, then transfer to plate",
-              ],
-            ]) +
-            (note(0) || "<p>Target 1:45 PM · Covered pot in the oven.</p>"),
-          title(
-            "Vegetables · Bowl 1",
-            "Regina · " + (done(1) ? "Prep done" : "First"),
-          ) +
-            rows([
-              ["250 g", "Yellow onion", "Peel and dice"],
-              ["150 g", "Baby carrots", "Dice evenly"],
-              ["100 g", "Celery", "Trim and dice"],
-              ["500 g", "Combined", "Suggested dice ≈ 1 cm throughout"],
-              ["7–9 min", "After the sear", "Soften together in the beef pot"],
-            ]) +
-            (note(1) ||
-              "<p>Drain ricotta in the fridge. Keep the crab cold.</p>"),
-          title("Sauce & aromatics", "Regina prep · Both cook") +
-            rows([
-              ["12 g", "Garlic", "Chop · bowl 2, separate from veg"],
-              ["30 g", "Tomato paste", "Add with garlic · cook 2 min"],
-              [
-                "375 ml",
-                "Bogle Cabernet",
-                "Scrape pot · reduce by half, 10–15 min",
-              ],
-              [
-                "4 sprigs",
-                "Thyme",
-                "Return beef · add herbs and 1 bay if handy",
-              ],
-              ["500 ml", "Beef broth", "Low sodium · pour halfway up beef"],
-            ]) +
-            "<p>Bring to a gentle simmer, cover and braise at 325°F.</p>",
-          title("Squash · Oven Pro", "Regina · 2:00") +
-            rows([
-              ["300 g", "Butternut", "Peel · 2 cm cubes · 6 g olive oil"],
-              ["400°F", "25–35 min", "Roast until soft, mash and cool"],
-            ]) +
-            title("Fresh pasta dough", "Jorge · 2:15") +
-            rows([
-              ["200 g", "Tipo 00 flour", "Mix with 100 g beaten egg"],
-              ["8–10 min", "Knead", "Wrap · rest 30–45 min · label trays"],
-            ]),
-        ];
+        if (![0, 1, 2, 3].every(done)) {
+          document.body.classList.add("braise");
+          document.querySelector("strong").textContent =
+            "Red wine braised beef";
+          const line = (label, text) =>
+            '<div class="ingredient"><b>' +
+            label +
+            "</b><span>" +
+            text +
+            "</span></div>";
+          document.querySelector("main").innerHTML =
+            "<section>" +
+            title("Jorge · Beef & oil", done(0) ? "Seared" : "Dutch oven") +
+            line("Beef", "Confirm the cut and weight. Pat dry.") +
+            line(
+              "Salt",
+              "Only if unseasoned · weight in grams × 0.009 (0.9%)",
+            ) +
+            line("15 g", "Neutral oil · heat in the Dutch oven") +
+            note(0) +
+            "</section>" +
+            "<section>" +
+            title(
+              "Regina · Prep in this order",
+              done(1) ? "Prepped" : "Keep groups separate",
+            ) +
+            line(
+              "Bowl 1 · Dice",
+              "250 g yellow onion + 150 g baby carrots + 100 g celery. Combine all three.",
+            ) +
+            line("Bowl 2", "12 g chopped garlic + 30 g tomato paste") +
+            line("Wine jug", "375 ml Bogle Cabernet") +
+            line("Broth jug", "500 ml low-sodium beef broth · use as needed") +
+            line("Herbs", "4 thyme sprigs + 1 optional bay leaf") +
+            note(1) +
+            "</section>" +
+            "<section>" +
+            title("At the stove", "325°F · Regular bake") +
+            line(
+              "1 · Sear",
+              "Brown broad sides 4–5 min each, then edges. Set aside.",
+            ) +
+            line("2 · Soften", "Bowl 1 for 7–9 min. Add bowl 2 for 2 min.") +
+            line(
+              "3 · Wine",
+              "Scrape the pot. Reduce wine by half, about 10–15 min.",
+            ) +
+            line(
+              "4 · Braise",
+              "Return beef with herbs. Add broth halfway up meat. Simmer, cover and move to oven.",
+            ) +
+            "</section>" +
+            "<section>" +
+            title("Crab ravioli", "") +
+            "<p>Flavor check only</p>Taste a little only if ready to eat, kept cold and free of spoilage concerns.<br><br>Never taste raw or questionable crab. Keep the rest chilled.</section>";
+          return;
+        }
+        document.body.classList.remove("braise");
+        document.querySelector("strong").textContent =
+          "Christmas Eve · Kitchen prep";
         function later(i) {
           if (i === undefined)
             return title("Complete", "") + "<p>Station clear</p>";
@@ -350,10 +419,8 @@
             (person === 2 ? note(0) + note(1) : note(person))
           );
         }
-        if (done(0) && done(1) && done(2) && done(3)) {
-          let queue = tasks.map((_, i) => i).filter((i) => !done(i));
-          panels = [0, 1, 2, 3].map((i) => later(queue[i]));
-        } else if (done(2)) panels[2] = later(3);
+        const queue = tasks.map((_, i) => i).filter((i) => !done(i));
+        const panels = [0, 1, 2, 3].map((i) => later(queue[i]));
         document.querySelectorAll("section").forEach((box, i) => {
           box.innerHTML = panels[i];
           if (innerWidth / innerHeight > 1.2) {
@@ -512,13 +579,19 @@
           "position:fixed;z-index:5;right:2vw;bottom:3vh;padding:1vh 1vw;background:#243235;color:white;border:1px solid #9ba;font-size:2vh";
         const full = () =>
           !!(document.fullscreenElement || document.webkitFullscreenElement);
-        let previous = -1,
+        let attempts = 0,
+          previous = -1,
           lastFrame = Date.now(),
           failed = false;
         function report(event) {
           const q = new URLSearchParams({
             hls: event,
             sec: film.currentTime.toFixed(2),
+            lag: film.seekable.length
+              ? (
+                  film.seekable.end(film.seekable.length - 1) - film.currentTime
+                ).toFixed(1)
+              : "na",
             w: film.videoWidth,
             h: film.videoHeight,
             full: +full(),
@@ -591,12 +664,26 @@
             if (previous !== film.currentTime) {
               previous = film.currentTime;
               lastFrame = Date.now();
+              attempts = 0;
+            }
+            const end = film.seekable.length
+              ? film.seekable.end(film.seekable.length - 1)
+              : 0;
+            if (end - film.currentTime > 12 && !film.paused) {
+              film.currentTime = end - 3;
+              report("catchup");
             }
             if (
-              Date.now() - lastFrame > 9000 &&
+              Date.now() - lastFrame > 6000 &&
               button.textContent !== "Play live"
-            )
-              fallback("stalled");
+            ) {
+              if (++attempts > 2) return fallback("stalled");
+              lastFrame = Date.now();
+              if (end > 3) film.currentTime = Math.max(0, end - 3);
+              if (attempts === 2) film.load();
+              play();
+              report("retry");
+            }
           }, 1000);
           setInterval(() => {
             if (!failed) report("pulse");
@@ -662,6 +749,24 @@
           if (!reported || JSON.stringify(s) !== JSON.stringify(x)) {
             s = x;
             draw();
+            if (location.search === "?source") {
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => {
+                  fetch(
+                    "/render?board=" +
+                      rev +
+                      "&at=" +
+                      Math.floor((Date.now() + offset) / 1000) +
+                      "&beef=" +
+                      Number(document.body.classList.contains("braise")) +
+                      "&tasks=" +
+                      s.done.length +
+                      "&timers=" +
+                      Object.keys(s.timers).length,
+                  ).catch(() => {});
+                }),
+              );
+            }
             try {
               localStorage.setItem("eve", JSON.stringify(s));
               localStorage.setItem("offset", offset);
