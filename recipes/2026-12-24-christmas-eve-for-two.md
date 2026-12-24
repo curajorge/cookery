@@ -1,10 +1,10 @@
 # Christmas Eve for Two — Jorge & Regina
 
-**December 24, 2026 · First course at 6 PM in Miami · Two at the table, four portions of beef**
+**December 24, 2026 · Dinner goal at 7 PM in Miami · Two at the table, four portions of beef**
 
 ## Cooking plan
 
-Jorge confirmed 1,882 g bone-in English-cut beef, likely short ribs. Seasoning and actual oven entry time are unconfirmed. Keep the original aromatics and wine. Bone weight and pot shape make total weight a poor basis for scaling salt or liquid.
+Jorge confirmed 1,882 g bone-in English-cut beef, likely short ribs. Seasoning is unconfirmed. Jorge confirmed oven entry at 2:57 PM Miami time. First tenderness check at 5:27 PM. Keep the original aromatics and wine. Bone weight and pot shape make total weight a poor basis for scaling salt or liquid.
 
 ### Red wine braise · Start with the beef
 
@@ -49,11 +49,11 @@ Roll one quarter of the dough at a time, keeping the rest wrapped. Use about 10 
 - Check the thickest meat away from the bone. It should be fork-tender. A probe should slide in easily, often near 195–205°F, with little carryover in the liquid. If it resists, cover and check again every 15–20 minutes. Once tender, lift out the ribs and hold covered with some juices at 140°F or above. Strain and skim the remaining liquid, then simmer until it coats a spoon. Taste after reducing before adding any salt.
 - If serving the cauliflower, halve a small head through the stem. Brush with olive oil and roast cut side down at 425°F in the Oven Pro starting around 5:10 PM. Check after 25 minutes for a browned face and tender stem. Finish with lemon, parsley and toasted sesame seeds. Serve on a shared plate.
 
-### 5:40–6:15 PM · Serve in two rounds
+### Dinner goal 7 PM · Serve in two rounds
 
 - Bring 3 L water with 30 g salt to a boil. Reserve a little pasta water for the sauces. Cook the ravioli in separate batches at a gentle boil, checking a sample from each for a hot 165°F center.
-- **6 PM** — Serve the crab ravioli first, glossed with 20 g unsalted butter, a splash of pasta water and a squeeze of lemon. Serve the cauliflower alongside if ready.
-- **Around 6:15 PM** — Brown 30 g butter with 6 sage leaves, then toss with the freshly cooked squash ravioli. Serve alongside the beef with the reduced wine sauce spooned over the meat. If the beef needs longer, keep the squash ravioli chilled until the beef is ready.
+- **First course** — Serve the crab ravioli first, glossed with 20 g unsalted butter, a splash of pasta water and a squeeze of lemon. Serve the cauliflower alongside if ready.
+- **Second course** — Brown 30 g butter with 6 sage leaves, then toss with the freshly cooked squash ravioli. Serve alongside the beef with the reduced wine sauce spooned over the meat. If the beef needs longer, keep the squash ravioli chilled until the beef is ready.
 
 ## Original inspiration and shopping notes
 

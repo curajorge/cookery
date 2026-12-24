@@ -275,7 +275,30 @@
         if (!s) return;
         let done = (i) => s.done.includes(i),
           note = (i) => (s.notes[i] ? "<p>" + esc(s.notes[i]) + "</p>" : "");
-        if (![0, 1, 2, 3].every(done)) {
+        if (s.braise && !done(5)) {
+          document.body.classList.add("braise");
+          document.querySelector("strong").textContent="Fresh pasta · Dinner at 7 PM";
+          const line=(label,text)=>'<div class="ingredient"><b>'+label+'</b><span>'+text+'</span></div>';
+          document.querySelector("main").innerHTML=
+          '<section>'+title('Fresh pasta dough','Next')+
+          line('1 · Flour','200 g tipo 00 flour. Make a well in the center.')+
+          line('2 · Egg','100 g beaten egg, weighed without shells. Pour into the well.')+
+          line('3 · Combine','Draw flour in gradually until the dough comes together.')+
+          line('4 · Knead','8–10 minutes, until smooth.')+
+          line('5 · Rest','Wrap tightly and rest for 30–45 minutes.')+
+          line('6 · Roll','Work with one quarter at a time. Keep the rest covered.')+note(0)+'</section>'+
+          '<section>'+title('Dinner goal · 7:00 PM','Miami')+'Keep crab chilled until ready to mix.</section>'+
+          '<section>'+title('Butternut squash',done(4)?'Done':'Status unknown')+
+          line('300 g','Raw, peeled and seeded. Cut 2 cm cubes. Toss with 6 g olive oil.')+
+          line('400°F','Oven Pro · Roast, auto preheat. Middle rack, bake pan, no steam.')+
+          line('25–35 min','Turn halfway. Check at 25 min. Mash warm, spread thin and cool before adding cheese.')+note(1)+'</section>'+
+          '<section>'+title('Red wine ribs','In oven')+
+          line('2:57 PM','Oven entry · 325°F regular bake.')+
+          line('5:27 PM','First tenderness check. Probe the thickest meat away from the bone.')+
+          line('If firm','Cover and check again in 15–20 minutes.')+'</section>';
+          return;
+        }
+        if (!s.braise && ![0, 1, 2, 3].every(done)) {
           document.body.classList.add("braise");
           document.querySelector("strong").textContent =
             "Red wine braised beef";
@@ -392,7 +415,7 @@
                   esc(k) +
                   " <b>" +
                   (n
-                    ? Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0")
+                    ? (n>=3600?Math.floor(n/3600)+":":"")+String(Math.floor(n/60)%60).padStart(2,"0")+":"+String(n%60).padStart(2,"0")
                     : "Ready") +
                   "</b>" +
                   (v.end ? "" : " paused") +
