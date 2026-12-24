@@ -48,17 +48,14 @@ Roll one quarter of the dough at a time, keeping the rest wrapped. Use about 10 
 
 - Check the thickest meat away from the bone. It should be fork-tender. A probe should slide in easily, often near 195–205°F, with little carryover in the liquid. If it resists, cover and check again every 15–20 minutes. Once tender, lift out the ribs and hold covered with some juices at 140°F or above. Strain and skim the remaining liquid, then simmer until it coats a spoon. Taste after reducing before adding any salt.
 
-### Layered cauliflower · Selection pending
+### D · Sweet pepper cauliflower
 
-Each option has a blended sauce under roasted cauliflower, browned face up, with crunch on top. Ingredient availability is unconfirmed, especially almonds and extra squash. The roast plan remains 6:10 PM, Oven Pro at 425°F, cut side down. Check after 25 minutes.
+Jorge and Regina chose D. Suggested batch for two. Use the same bare bake pan in the Our Place Wonder Oven Pro for two separate rounds, middle rack, no steam.
 
-| Option | Sauce base | Crunch and garnish | Flavor |
-| --- | --- | --- | --- |
-| A · Lemon ricotta | Whipped ricotta, lemon zest, olive oil | Toasted almonds, crispy shallot, parsley | Creamy, bright, nutty |
-| B · Golden garlic | Roasted garlic, cauliflower trimmings, olive oil, lemon | Crisp garlic, toasted sesame, scallion | Silky, savory |
-| C · Green herb | Parsley, mint, lemon, olive oil | Toasted almonds, crispy shallot | Fresh, sharp, herbal |
-| D · Sweet pepper | Roasted mini sweet peppers, almond, garlic, olive oil | Crisp shallot, toasted almond, chili flakes from chili crunch | Sweet, smoky, gentle heat |
-| E · Warm spice | Roasted squash, curry, ginger, lemon | Toasted sesame, crispy shallot | Warm, sweet, earthy |
+1. **Almonds · Bake at 325°F.** Start with 25 g whole raw almonds. Check at 5 minutes, then every 1–2 minutes until fragrant and lightly golden. Check sliced almonds sooner. Skip toasting if already roasted. Cool off the pan. Reserve 15 g for blending and chop 10 g for topping.
+2. **Mini sweet peppers · Roast at 425°F.** Halve and seed 120 g mini sweet peppers. Toss with 5 g olive oil. Arrange skin side up on the same pan. Check at 12–15 minutes for blistered skin and soft flesh. Cool.
+3. **Sauce.** Blend cooled peppers with the 15 g toasted almonds, a little garlic, 5 g lemon juice and 10 g olive oil. Salt to taste.
+4. **Cauliflower · 6:10 PM.** Allow preheat time after any dessert use, still pending. Roast cut side down at 425°F. Check at 25 minutes for a browned face and tender stem. Serve browned side up over the sauce. Top with crispy shallot, the reserved chopped almonds and optional chili crunch.
 
 ### Dinner goal 7 PM · Serve in two rounds
 

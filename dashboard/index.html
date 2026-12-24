@@ -199,16 +199,9 @@
 .fillings main section:nth-child(2) .ingredient{padding:.42vh 0;font-size:2.48vh}
 .fillings main section:nth-child(2) article{height:3.8vh;margin:.3vh 0}
 .fillings main section:nth-child(2) article+div+article h1{color:#ddbc7f;font-size:2.9vh}
-.fillings.shaping main:before{display:none}
-.fillings.shaping main{display:block;height:75vh}
-.fillings.shaping main section:first-child{height:100%;padding:0;border:0}
-.layers{display:flex;align-items:center;justify-content:space-between;height:8vh;font-size:2.6vh;color:#dabc85}
-.layers small{font-size:2.1vh}
-.plate{display:grid;grid-template-columns:23% 31% 29% 17%;align-items:center;height:11.9vh;border-top:1px solid #43514d;font-size:2.6vh;line-height:1.28}
-.plate>span{padding-right:1.5vw}
-.plate>span:last-child{padding-right:0;color:#c4b48b}
-.plate h1{font-size:2.9vh;margin:0}
-.plate.labels{font-size:2.25vh;height:6vh;color:#97bcb2;font-weight:bold}
+.fillings.shaping main:before{content:"Wonder Oven Pro · Same bare bake pan, two rounds · Middle rack, no steam · Suggested batch for two"}
+.fillings.shaping main section:nth-child(n) .ingredient{font-size:2.35vh;padding:.7vh 0;grid-template-columns:10vw auto}
+.fillings.shaping main section:nth-child(n) h1{font-size:3.05vh}
 </style>
   </head>
   <body>
@@ -304,16 +297,24 @@
           document.querySelector("strong").textContent="Ravioli fillings · Dinner at 7 PM";
           const line=(label,text)=>'<div class="ingredient"><b>'+label+'</b><span>'+text+'</span></div>';
           if(shaping){
-            document.querySelector("strong").textContent="Roasted cauliflower · Dinner at 7 PM";
-            const plate=(id,name,base,crunch,flavor)=>'<div class="plate"><h1><b>'+id+'</b> · '+name+'</h1><span>'+base+'</span><span>'+crunch+'</span><span>'+flavor+'</span></div>';
+            document.querySelector("strong").textContent="D · Sweet pepper cauliflower · Dinner at 7 PM";
             document.querySelector("main").innerHTML=
-            '<section><div class="layers">Blended sauce below · Roasted cauliflower browned face up · Crunch on top<small>Ingredients unconfirmed</small></div>'+
-            '<div class="plate labels"><span>Five options</span><span>Sauce base</span><span>Crunch & garnish</span><span>Flavor</span></div>'+
-            plate('A','Lemon ricotta','Whipped ricotta, lemon zest, olive oil','Toasted almonds, crispy shallot, parsley','Creamy, bright, nutty')+
-            plate('B','Golden garlic','Roasted garlic, cauliflower trimmings, olive oil, lemon','Crisp garlic, toasted sesame, scallion','Silky, savory')+
-            plate('C','Green herb','Parsley, mint, lemon, olive oil','Toasted almonds, crispy shallot','Fresh, sharp, herbal')+
-            plate('D','Sweet pepper','Roasted mini sweet peppers, almond, garlic, olive oil','Crisp shallot, toasted almond, chili flakes from chili crunch','Sweet, smoky, gentle heat')+
-            plate('E','Warm spice','Roasted squash, curry, ginger, lemon','Toasted sesame, crispy shallot','Warm, sweet, earthy')+'</section>';
+            '<section>'+title('1 · Almonds','Bake · 325°F')+
+            line('25 g','Whole raw almonds on the bare pan. Skip toasting if already roasted.')+
+            line('Check at 5 min','Then every 1–2 min until fragrant and lightly golden. Check sliced almonds sooner.')+
+            line('Cool off pan','Set aside 15 g for blending. Chop the other 10 g for topping.')+'</section>'+
+            '<section>'+title('2 · Mini sweet peppers','Roast · 425°F')+
+            line('120 g','Halve and seed the peppers. Toss with 5 g olive oil.')+
+            line('Same pan','Arrange skin side up on the bare pan.')+
+            line('12–15 min','Check for blistered skins and soft flesh. Cool before blending.')+'</section>'+
+            '<section>'+title('3 · Blend the sauce','After cooling')+
+            line('Base','Cooled roasted peppers, 15 g toasted almonds and a little garlic.')+
+            line('Blend','Add 5 g lemon juice and 10 g olive oil. Blend until smooth. Salt to taste.')+
+            line('Oven plan','Dessert timing pending. Reserve the Oven Pro for cauliflower by 6:10 PM.')+'</section>'+
+            '<section>'+title('4 · Roast & plate','6:10 PM · 425°F')+
+            line('Cauliflower','Roast cut side down. Check at 25 min for a browned face and tender stem.')+
+            line('Plate','Spread sauce underneath. Set cauliflower browned side up.')+
+            line('Top','Crispy shallot, reserved 10 g chopped almonds and optional chili crunch.')+'</section>';
             return;
           }
           document.querySelector("main").innerHTML=
